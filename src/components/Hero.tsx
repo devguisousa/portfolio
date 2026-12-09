@@ -5,6 +5,7 @@ import { ArrowDown, Download } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import { useLanguage } from '../languageContext'
 import { colors, fonts, mobile } from '../theme'
+import { Creatures } from './Creatures'
 import { Container, GhostButton, PrimaryButton } from './ui'
 
 const spin = keyframes`
@@ -124,9 +125,13 @@ const Stage = styled(motion.div)`
   display: grid;
   place-items: center;
   aspect-ratio: 1;
-  max-width: 520px;
+  max-width: 480px;
   width: 100%;
   margin: 0 auto;
+
+  ${mobile} {
+    width: 78%;
+  }
 `
 
 const Ring = styled.div`
@@ -263,6 +268,7 @@ export function Hero() {
           </Portal>
           <Ring />
           <Shine />
+          <Creatures />
         </Stage>
       </Grid>
 
