@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { keyframes } from '@emotion/react'
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+import { motion, useMotionValue, useSpring } from 'motion/react'
 import { ArrowDown, Download } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import { useLanguage } from '../languageContext'
@@ -137,7 +137,7 @@ const Ring = styled.div`
   box-shadow:
     0 0 18px 2px rgba(167, 139, 250, 0.9),
     0 0 90px 18px rgba(139, 92, 246, 0.45),
-    inset 0 0 50px 4px rgba(139, 92, 246, 0.55);
+    inset 0 0 28px 2px rgba(139, 92, 246, 0.6);
 `
 
 const Shine = styled.div`
@@ -149,32 +149,18 @@ const Shine = styled.div`
   animation: ${spin} 7s linear infinite;
 `
 
-const Core = styled.div`
+const Portal = styled.div`
   position: absolute;
-  inset: 22%;
+  inset: 6%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.35), transparent 70%);
-  filter: blur(20px);
+  overflow: hidden;
+  background: #1e1c32;
 `
 
-const Floor = styled.div`
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 4%;
-  height: 12%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(167, 139, 250, 0.45), transparent 70%);
-  filter: blur(8px);
-`
-
-const Dev = styled(motion.img)`
-  position: absolute;
-  left: 8%;
-  bottom: 9%;
-  width: 84%;
+const Dev = styled.img`
+  width: 100%;
+  height: 100%;
   image-rendering: pixelated;
-  filter: drop-shadow(0 0 1px rgba(221, 214, 254, 0.7)) drop-shadow(0 0 14px rgba(139, 92, 246, 0.55));
 `
 
 const Facts = styled(motion.dl)`
@@ -232,9 +218,6 @@ export function Hero() {
   const mouseY = useMotionValue(0)
   const stageX = useSpring(mouseX, { stiffness: 60, damping: 18 })
   const stageY = useSpring(mouseY, { stiffness: 60, damping: 18 })
-  const devX = useTransform(stageX, (value) => value * 0.8)
-  const devY = useTransform(stageY, (value) => value * 0.8)
-
   function handleMouseMove(event: MouseEvent<HTMLElement>) {
     const centerX = window.innerWidth / 2
     const centerY = window.innerHeight / 2
@@ -275,17 +258,11 @@ export function Hero() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: 'easeOut' }}
         >
-          <Core />
+          <Portal>
+            <Dev src="/img/dev-codando.gif" alt={text.hero.imageAlt} width={418} height={418} />
+          </Portal>
           <Ring />
           <Shine />
-          <Floor />
-          <Dev
-            src="/img/dev-codando.gif"
-            alt={text.hero.imageAlt}
-            width={447}
-            height={258}
-            style={{ x: devX, y: devY }}
-          />
         </Stage>
       </Grid>
 
