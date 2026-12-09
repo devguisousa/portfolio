@@ -35,13 +35,10 @@ export const projects: Project[] = [
   },
   {
     id: 'academia',
-    name: 'Brasil Prime Fitness',
-    image: '/img/academia.webp',
-    tags: ['Java 21', 'Spring Boot', 'Redis', 'Stripe', 'React'],
-    links: [
-      { label: 'apiCode', url: 'https://github.com/devguisousa/SistemaAcademia_cliente' },
-      { label: 'frontCode', url: 'https://github.com/devguisousa/front-academia' },
-    ],
+    name: 'Academia API',
+    image: '/img/academia-api.webp',
+    tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker', 'JUnit'],
+    links: [{ label: 'code', url: 'https://github.com/devguisousa/Academia_api' }],
   },
 ]
 

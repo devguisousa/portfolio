@@ -50,11 +50,11 @@ export const content = {
           ],
         },
         academia: {
-          summary: 'Gestão de academia com site público: alunos, planos, matrículas, mensalidades, frequência e treinos.',
+          summary: 'API de gestão de academia: alunos, planos, matrículas, mensalidades, pagamentos, frequência e financeiro.',
           highlights: [
-            'Mensalidades marcadas como atrasadas todo dia, sem ação manual',
-            'Login bloqueado por 15 minutos após 5 senhas erradas, usando Redis',
-            'Cartão salvo no Stripe: a API guarda só os 4 últimos dígitos',
+            'Cada aluno tem uma matrícula ativa por vez e o pagamento precisa ser igual ao da mensalidade',
+            'Mensalidades vencidas viram atrasadas todo dia à meia-noite, por tarefa agendada',
+            'Perfis ADMIN e RECEPCAO com JWT e testes unitários em cada service',
           ],
         },
         filaZero: {
@@ -157,11 +157,11 @@ export const content = {
           ],
         },
         academia: {
-          summary: 'Gym management with a public website: members, plans, enrollments, monthly fees, attendance and workouts.',
+          summary: 'Gym management API: members, plans, enrollments, monthly fees, payments, attendance and finances.',
           highlights: [
-            'Monthly fees flagged as overdue every day, with no manual work',
-            'Login locked for 15 minutes after 5 wrong passwords, using Redis',
-            'Cards stored on Stripe: the API keeps only the last 4 digits',
+            'Each member has one active enrollment at a time and payments must match the monthly fee',
+            'Unpaid fees become overdue every day at midnight through a scheduled task',
+            'ADMIN and RECEPTION roles with JWT and unit tests for every service',
           ],
         },
         filaZero: {
