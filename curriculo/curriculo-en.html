@@ -2,85 +2,127 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Resume - Guilherme Fortaleza de Sousa</title>
+    <title>Guilherme Fortaleza de Sousa - Resume</title>
     <link rel="stylesheet" href="estilo.css" />
   </head>
   <body>
     <header>
       <h1>Guilherme Fortaleza de Sousa</h1>
-      <p class="cargo">Back End Developer | Java, Spring Boot, TypeScript</p>
+      <p class="cargo">Back End Developer</p>
+      <p class="contato">Caruaru, PE, Brazil · Open to remote, hybrid or on-site work</p>
+      <p class="contato">guisousaft@gmail.com · +55 81 99191-1658</p>
       <p class="contato">
-        Caruaru, Brazil | +55 81 99191-1658 | guisousaft@gmail.com<br />
-        linkedin.com/in/guilhermesousa-dev | github.com/devguisousa | guilhermesousa-dev.vercel.app
+        <a href="https://github.com/devguisousa">github.com/devguisousa</a> ·
+        <a href="https://www.linkedin.com/in/guilhermesousa-dev/">linkedin.com/in/guilhermesousa-dev</a> ·
+        <a href="https://guilhermesousa-dev.vercel.app">Portfolio</a>
       </p>
     </header>
 
     <section>
       <h2>Summary</h2>
       <p>
-        Systems Analysis and Development student focused on back end with Java and Spring Boot. I build REST APIs with JWT
-        and refresh token authentication, business rules, automated tests, Docker and deployment. I also build APIs with
-        TypeScript, Express and Prisma. Looking for an internship or junior back end role.
+        Back end developer and Systems Analysis and Development student (Uninassau). I build REST APIs with Java and
+        Spring Boot and with TypeScript, Express and Prisma, using JWT and refresh token authentication, PostgreSQL,
+        automated tests and Docker. I have three API projects on GitHub, two of them deployed online. Looking for an
+        internship or junior role to grow in back end development.
       </p>
     </section>
 
     <section>
-      <h2>Education</h2>
-      <div class="item">
-        <h3>Systems Analysis and Development <span>Uninassau | expected Dec 2027</span></h3>
-      </div>
-    </section>
-
-    <section>
-      <h2>Experience</h2>
-      <div class="item">
-        <h3>Young Apprentice <span>UPA 24H Caruaru (emergency care unit) | 2024 to 2025</span></h3>
-        <p>Customer service, records, accounts payable and billing.</p>
-      </div>
+      <h2>Technical skills</h2>
+      <p><strong>Languages:</strong> Java, TypeScript, JavaScript, Python (basic)</p>
+      <p><strong>Back end:</strong> Spring Boot, Spring Security (JWT and refresh token), Express, Prisma, REST APIs, Swagger/OpenAPI</p>
+      <p><strong>Front end:</strong> React, HTML, CSS</p>
+      <p><strong>Databases:</strong> PostgreSQL, MongoDB (basic)</p>
+      <p><strong>Tools:</strong> Cloud (deployment on Vercel, Render and Neon), Git, GitHub, Docker, Linux (basic)</p>
+      <p><strong>Quality and delivery:</strong> Unit tests with JUnit 5, Mockito and Vitest, CI/CD with GitHub Actions and automatic deployment on every push</p>
+      <p><strong>Agile methods:</strong> Kanban and Scrum</p>
+      <p><strong>Learning:</strong> Kafka, RabbitMQ, Nginx, Oracle Cloud, Google Cloud</p>
     </section>
 
     <section>
       <h2>Projects</h2>
       <div class="item">
-        <h3>Inventory System <span>Java 21, Spring Boot, PostgreSQL, Docker</span></h3>
+        <p class="titulo">
+          <strong>Gym Management API</strong>
+          <span>· Java 21, Spring Boot, Spring Security, PostgreSQL, Docker, JUnit 5, Mockito ·</span>
+          <a href="https://github.com/devguisousa/Academia_api">github.com/devguisousa/Academia_api</a>
+        </p>
         <ul>
-          <li>Inventory REST API with products, suppliers, customers, purchases and sales, deployed on Render with Swagger.</li>
-          <li>JWT login, rotating refresh token stored as a SHA-256 hash and rate limiting with Bucket4j.</li>
-          <li>Tests with JUnit 5, Mockito and MockMvc, running on GitHub Actions.</li>
+          <li>Built a REST API for gym management (members, plans, enrollments, monthly fees, payments, attendance and finances), with a dashboard of income, expenses and attendance</li>
+          <li>Implemented JWT authentication with access and refresh tokens and two access roles (ADMIN and RECEPTION), with BCrypt passwords</li>
+          <li>Modeled business rules such as a single active enrollment per member, exact-amount payments and automatic flagging of overdue fees through a scheduled task</li>
+          <li>Wrote unit tests for the services with JUnit 5 and Mockito and containerized the application with Docker Compose</li>
         </ul>
       </div>
       <div class="item">
-        <h3>Fluxo, personal finance app <span>TypeScript, Express, Prisma, PostgreSQL, React</span></h3>
+        <p class="titulo">
+          <strong>Inventory System (REST API)</strong>
+          <span>· Java 21, Spring Boot, Spring Security, PostgreSQL, Swagger/OpenAPI ·</span>
+          <a href="https://github.com/devguisousa/SistemaEstoque_java">github.com/devguisousa/SistemaEstoque_java</a> ·
+          <a href="https://sistemaestoque-java-4ac8.onrender.com/swagger-ui/index.html">Live demo</a>
+        </p>
         <ul>
-          <li>Accounts, transactions, transfers, bills and receivables with partial payments.</li>
-          <li>Data isolated per user, ADMIN and USER roles and tests with Vitest.</li>
-          <li>API on Vercel with a Neon database and a live React front end.</li>
+          <li>Built an inventory REST API (products, categories, suppliers, customers, purchases and sales), organized in layers by domain and documented with Swagger/OpenAPI</li>
+          <li>Implemented purchase and sale business rules with states (pending, completed, canceled) that update stock and prevent negative quantities</li>
+          <li>Secured the API with Spring Security, JWT with refresh token, BCrypt passwords and a limit of 5 requests per minute per IP on authentication routes (Bucket4j)</li>
+          <li>Wrote tests with JUnit 5, Mockito and MockMvc running on GitHub Actions, and deployed the API on Render with Docker</li>
         </ul>
       </div>
       <div class="item">
-        <h3>Gym Management API <span>Java 21, Spring Boot, PostgreSQL, Docker</span></h3>
+        <p class="titulo">
+          <strong>Fluxo – Personal Finance System (REST API and front end)</strong>
+          <span>· TypeScript, Express, Prisma, PostgreSQL, Zod, Vitest, React ·</span>
+          <a href="https://github.com/devguisousa/SistemaFinanceiro_TS">github.com/devguisousa/SistemaFinanceiro_TS</a> ·
+          <a href="https://sistema-financeiro-front-nine.vercel.app">Live demo</a>
+        </p>
         <ul>
-          <li>REST API with members, plans, enrollments, monthly fees, payments, attendance and financial records.</li>
-          <li>ADMIN and RECEPTION roles with JWT, refresh token and BCrypt passwords.</li>
-          <li>Scheduled task that flags overdue fees and unit tests with JUnit 5 and Mockito for every service.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h3>Government APIs integration <span>Java 21, Spring Boot</span></h3>
-        <ul>
-          <li>Queries IBGE and the Central Bank of Brazil (IPCA, IGP-M, Selic and USD rate) with timeouts and standard errors.</li>
+          <li>Built a finance REST API with accounts, categories, transactions, transfers with reversal, and bills and receivables with partial payments</li>
+          <li>Implemented JWT and refresh token authentication, with ADMIN and USER roles and data isolated per user</li>
+          <li>Applied business rules (negative balance blocking, concurrency control) and automated tests with Vitest</li>
+          <li>Built the front end with React and TypeScript, with cash flow charts and automatic session renewal</li>
+          <li>Deployed to production on Vercel with a PostgreSQL database on Neon, with automatic deployment on every push to main</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Skills</h2>
-      <p><strong>Back end:</strong> Java, Spring Boot, Spring Security, JPA/Hibernate, Node.js, TypeScript, Express, Prisma</p>
-      <p><strong>Databases:</strong> PostgreSQL, MongoDB, Redis</p>
-      <p><strong>Testing and docs:</strong> JUnit, Mockito, Vitest, Swagger</p>
-      <p><strong>Tools:</strong> Git, GitHub, Docker, GitHub Actions, Linux</p>
-      <p><strong>Learning:</strong> Kafka, RabbitMQ and Nginx</p>
-      <p><strong>Languages:</strong> Portuguese (native)</p>
+      <h2>Education</h2>
+      <p class="titulo">
+        <strong>Associate Degree in Systems Analysis and Development</strong>
+        <span>· Uninassau · In progress (2nd semester), started Feb 2026, expected completion Dec 2027</span>
+      </p>
+    </section>
+
+    <section>
+      <h2>Courses and certificates</h2>
+      <ul>
+        <li>Java Mini-course (Spring Boot, REST API) · Rocketseat · 5h · Nov 2026</li>
+        <li>Database Administration · Fundação Bradesco · 15h · Nov 2026</li>
+        <li>Introduction to Python · Rocketseat · 10h · Nov 2026</li>
+        <li>Python Programming Language – Basic · Fundação Bradesco · 18h · Nov 2026</li>
+        <li>Responsible Prompting: Maximizing AI in Your Business · Santander Open Academy · 8h · Nov 2026</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Professional experience</h2>
+      <div class="item">
+        <p class="titulo">
+          <strong>Young Apprentice (Administrative Assistant)</strong>
+          <span>· UPA 24H Caruaru (emergency care unit) · Jan 2024 to Aug 2025</span>
+        </p>
+        <ul>
+          <li>Served the public in the administrative department and registered patients in the unit's system</li>
+          <li>Recorded accounts payable and posted payments and billing</li>
+          <li>Fixed errors in reports</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>Portuguese: native · English: basic (studying)</p>
     </section>
   </body>
 </html>

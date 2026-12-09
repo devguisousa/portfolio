@@ -2,84 +2,127 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <title>Currículo - Guilherme Fortaleza de Sousa</title>
+    <title>Guilherme Fortaleza de Sousa - Currículo</title>
     <link rel="stylesheet" href="estilo.css" />
   </head>
   <body>
     <header>
       <h1>Guilherme Fortaleza de Sousa</h1>
-      <p class="cargo">Desenvolvedor Back End | Java, Spring Boot, TypeScript</p>
+      <p class="cargo">Desenvolvedor Back End</p>
+      <p class="contato">Caruaru, PE · Disponível para remoto, híbrido ou presencial</p>
+      <p class="contato">guisousaft@gmail.com · (81) 99191-1658</p>
       <p class="contato">
-        Caruaru, PE | (81) 99191-1658 | guisousaft@gmail.com<br />
-        linkedin.com/in/guilhermesousa-dev | github.com/devguisousa | guilhermesousa-dev.vercel.app
+        <a href="https://github.com/devguisousa">github.com/devguisousa</a> ·
+        <a href="https://www.linkedin.com/in/guilhermesousa-dev/">linkedin.com/in/guilhermesousa-dev</a> ·
+        <a href="https://guilhermesousa-dev.vercel.app">Portfólio</a>
       </p>
     </header>
 
     <section>
       <h2>Resumo</h2>
       <p>
-        Estudante de Análise e Desenvolvimento de Sistemas, focado em back end com Java e Spring Boot. Desenvolvo APIs REST com
-        autenticação JWT e refresh token, regras de negócio, testes automatizados, Docker e deploy. Também crio APIs com
-        TypeScript, Express e Prisma. Busco vaga de estágio ou júnior em back end.
+        Desenvolvedor back end e estudante de Análise e Desenvolvimento de Sistemas (Uninassau). Construo APIs REST com
+        Java e Spring Boot e com TypeScript, Express e Prisma, usando autenticação JWT e refresh token, PostgreSQL, testes
+        automatizados e Docker. Tenho três projetos de API no GitHub, dois deles publicados online. Busco estágio ou vaga
+        júnior para crescer em desenvolvimento back end.
       </p>
     </section>
 
     <section>
-      <h2>Formação</h2>
-      <div class="item">
-        <h3>Análise e Desenvolvimento de Sistemas <span>Uninassau | conclusão prevista em dez/2027</span></h3>
-      </div>
-    </section>
-
-    <section>
-      <h2>Experiência</h2>
-      <div class="item">
-        <h3>Jovem Aprendiz <span>UPA 24H de Caruaru | 2024 a 2025</span></h3>
-        <p>Atendimento ao público, cadastros, contas a pagar e faturamento.</p>
-      </div>
+      <h2>Habilidades técnicas</h2>
+      <p><strong>Linguagens:</strong> Java, TypeScript, JavaScript, Python (básico)</p>
+      <p><strong>Back end:</strong> Spring Boot, Spring Security (JWT e refresh token), Express, Prisma, APIs REST, Swagger/OpenAPI</p>
+      <p><strong>Front end:</strong> React, HTML, CSS</p>
+      <p><strong>Bancos de dados:</strong> PostgreSQL, MongoDB (noções)</p>
+      <p><strong>Ferramentas:</strong> Cloud (deploy na Vercel, no Render e no Neon), Git, GitHub, Docker, Linux (básico)</p>
+      <p><strong>Qualidade e entrega:</strong> Testes unitários com JUnit 5, Mockito e Vitest, CI/CD com GitHub Actions e deploy automático a cada push</p>
+      <p><strong>Metodologias ágeis:</strong> Kanban e Scrum</p>
+      <p><strong>Em estudo:</strong> Kafka, RabbitMQ, Nginx, Oracle Cloud, Google Cloud</p>
     </section>
 
     <section>
       <h2>Projetos</h2>
       <div class="item">
-        <h3>Sistema de Estoque <span>Java 21, Spring Boot, PostgreSQL, Docker</span></h3>
+        <p class="titulo">
+          <strong>Academia API (gestão de academia)</strong>
+          <span>· Java 21, Spring Boot, Spring Security, PostgreSQL, Docker, JUnit 5, Mockito ·</span>
+          <a href="https://github.com/devguisousa/Academia_api">github.com/devguisousa/Academia_api</a>
+        </p>
         <ul>
-          <li>API REST de estoque com produtos, fornecedores, clientes, compras e vendas, publicada no Render com Swagger.</li>
-          <li>Login com JWT, refresh token com rotação salvo como hash SHA-256 e limite de requisições com Bucket4j.</li>
-          <li>Testes com JUnit 5, Mockito e MockMvc, executados no GitHub Actions.</li>
+          <li>Desenvolvi API REST para gestão de academia (alunos, planos, matrículas, mensalidades, pagamentos, frequência e financeiro), com dashboard de receitas, despesas e presença</li>
+          <li>Implementei autenticação JWT com access token e refresh token e dois perfis de acesso (ADMIN e RECEPCAO), com senhas em BCrypt</li>
+          <li>Modelei regras de negócio como matrícula ativa única por aluno, pagamento com valor exato e marcação automática de mensalidades atrasadas por tarefa agendada</li>
+          <li>Escrevi testes unitários dos services com JUnit 5 e Mockito e containerizei a aplicação com Docker Compose</li>
         </ul>
       </div>
       <div class="item">
-        <h3>Fluxo, sistema financeiro <span>TypeScript, Express, Prisma, PostgreSQL, React</span></h3>
+        <p class="titulo">
+          <strong>Sistema de Estoque (API REST)</strong>
+          <span>· Java 21, Spring Boot, Spring Security, PostgreSQL, Swagger/OpenAPI ·</span>
+          <a href="https://github.com/devguisousa/SistemaEstoque_java">github.com/devguisousa/SistemaEstoque_java</a> ·
+          <a href="https://sistemaestoque-java-4ac8.onrender.com/swagger-ui/index.html">Demo online</a>
+        </p>
         <ul>
-          <li>Contas, transações, transferências e contas a pagar e receber com pagamentos parciais.</li>
-          <li>Dados separados por usuário, papéis ADMIN e USUARIO e testes com Vitest.</li>
-          <li>API na Vercel com banco Neon e front-end em React, no ar.</li>
+          <li>Desenvolvi API REST de controle de estoque (produtos, categorias, fornecedores, clientes, compras e vendas), organizada em camadas por domínio e documentada com Swagger/OpenAPI</li>
+          <li>Implementei regras de negócio de compras e vendas com estados (pendente, concluída, cancelada) que atualizam o estoque e impedem quantidade negativa</li>
+          <li>Protegi a API com Spring Security, JWT com refresh token, senhas com BCrypt e limite de 5 requisições por minuto por IP nas rotas de autenticação (Bucket4j)</li>
+          <li>Escrevi testes com JUnit 5, Mockito e MockMvc, executados no GitHub Actions, e publiquei a API no Render com Docker</li>
         </ul>
       </div>
       <div class="item">
-        <h3>Academia API <span>Java 21, Spring Boot, PostgreSQL, Docker</span></h3>
+        <p class="titulo">
+          <strong>Sistema Financeiro – Fluxo (API REST e front-end)</strong>
+          <span>· TypeScript, Express, Prisma, PostgreSQL, Zod, Vitest, React ·</span>
+          <a href="https://github.com/devguisousa/SistemaFinanceiro_TS">github.com/devguisousa/SistemaFinanceiro_TS</a> ·
+          <a href="https://sistema-financeiro-front-nine.vercel.app">Demo online</a>
+        </p>
         <ul>
-          <li>API REST com alunos, planos, matrículas, mensalidades, pagamentos, frequência e lançamentos financeiros.</li>
-          <li>Perfis ADMIN e RECEPCAO com JWT, refresh token e senhas com BCrypt.</li>
-          <li>Tarefa agendada que marca mensalidades atrasadas e testes unitários com JUnit 5 e Mockito em cada service.</li>
-        </ul>
-      </div>
-      <div class="item">
-        <h3>Integração com APIs do governo <span>Java 21, Spring Boot</span></h3>
-        <ul>
-          <li>Consulta IBGE e Banco Central (IPCA, IGP-M, Selic e dólar PTAX) com timeouts e erros padronizados.</li>
+          <li>Desenvolvi API REST de controle financeiro com contas, categorias, transações, transferências com estorno e contas a pagar e receber com pagamentos parciais</li>
+          <li>Implementei autenticação com JWT e refresh token, com perfis ADMIN e USUARIO e dados isolados por usuário</li>
+          <li>Apliquei regras de negócio (bloqueio de saldo negativo, controle de concorrência) e testes automatizados com Vitest</li>
+          <li>Criei o front-end em React e TypeScript, com gráficos de fluxo de caixa e renovação automática da sessão</li>
+          <li>Publiquei em produção na Vercel com banco PostgreSQL no Neon, com deploy automático a cada push na main</li>
         </ul>
       </div>
     </section>
 
     <section>
-      <h2>Tecnologias</h2>
-      <p><strong>Back end:</strong> Java, Spring Boot, Spring Security, JPA/Hibernate, Node.js, TypeScript, Express, Prisma</p>
-      <p><strong>Banco de dados:</strong> PostgreSQL, MongoDB, Redis</p>
-      <p><strong>Testes e documentação:</strong> JUnit, Mockito, Vitest, Swagger</p>
-      <p><strong>Ferramentas:</strong> Git, GitHub, Docker, GitHub Actions, Linux</p>
-      <p><strong>Estudando:</strong> Kafka, RabbitMQ e Nginx</p>
+      <h2>Formação acadêmica</h2>
+      <p class="titulo">
+        <strong>Análise e Desenvolvimento de Sistemas (tecnólogo)</strong>
+        <span>· Uninassau · Cursando (2º período), início em fev/2026, conclusão prevista em dez/2027</span>
+      </p>
+    </section>
+
+    <section>
+      <h2>Cursos e certificados</h2>
+      <ul>
+        <li>Minicurso de Java (Spring Boot, API REST) · Rocketseat · 5h · nov/2026</li>
+        <li>Administrando Banco de Dados · Fundação Bradesco · 15h · nov/2026</li>
+        <li>Introdução ao Python · Rocketseat · 10h · nov/2026</li>
+        <li>Linguagem de Programação Python – Básico · Fundação Bradesco · 18h · nov/2026</li>
+        <li>Prompting Responsável: Maximizar a IA no seu negócio · Santander Open Academy · 8h · nov/2026</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Experiência profissional</h2>
+      <div class="item">
+        <p class="titulo">
+          <strong>Jovem Aprendiz (Assistente Administrativo)</strong>
+          <span>· UPA 24H de Caruaru · jan/2024 a ago/2025</span>
+        </p>
+        <ul>
+          <li>Atendi o público no setor administrativo e realizei o cadastro de pacientes no sistema da unidade</li>
+          <li>Cadastrei contas a pagar e dei baixa em pagamentos e em faturamento</li>
+          <li>Corrigi erros em relatórios</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <p>Português: nativo · Inglês: básico (em estudo)</p>
     </section>
   </body>
 </html>

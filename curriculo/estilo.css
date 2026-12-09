@@ -1,6 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:wght@400;500&display=swap');
+
 @page {
   size: A4;
-  margin: 16mm 16mm;
+  margin: 15mm 16mm;
 }
 
 * {
@@ -10,66 +12,66 @@
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 10pt;
-  line-height: 1.45;
-  color: #1c1a24;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.5;
+  color: #1f1f1f;
 }
 
-header {
-  padding-bottom: 10px;
-  border-bottom: 2px solid #7c3aed;
+a {
+  color: #1a56c4;
 }
 
 h1 {
-  font-size: 20pt;
-  letter-spacing: -0.3px;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 24pt;
+  font-weight: 400;
+  line-height: 1.15;
 }
 
 .cargo {
-  margin-top: 2px;
-  font-size: 11.5pt;
-  font-weight: bold;
-  color: #6d28d9;
+  margin-top: 4px;
+  font-weight: 600;
 }
 
 .contato {
-  margin-top: 6px;
-  color: #4a4658;
-}
-
-section {
-  margin-top: 14px;
+  color: #3a3a3a;
 }
 
 h2 {
-  margin-bottom: 6px;
-  font-size: 11pt;
-  color: #6d28d9;
+  margin: 14px 0 6px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #c9c9c9;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 13pt;
+  font-weight: 400;
 }
 
 .item {
   margin-bottom: 8px;
+  break-inside: avoid;
 }
 
-h3 {
-  font-size: 10.5pt;
+.titulo strong {
+  font-weight: 600;
 }
 
-h3 span {
-  font-weight: normal;
-  color: #4a4658;
-}
-
-h3 span::before {
-  content: '| ';
+.titulo span {
+  color: #3a3a3a;
 }
 
 ul {
+  padding-left: 18px;
+}
+
+li {
   margin-top: 2px;
-  padding-left: 16px;
 }
 
 section > p {
   margin-bottom: 2px;
+}
+
+section > p strong {
+  font-weight: 600;
 }

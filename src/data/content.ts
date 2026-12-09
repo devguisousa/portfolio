@@ -71,14 +71,14 @@ export const content = {
       timelineTitle: 'Trajetória',
       timeline: [
         {
-          period: '2024 a 2025',
+          period: 'jan/2024 a ago/2025',
           title: 'Jovem Aprendiz na UPA 24H de Caruaru',
-          text: 'Atendimento, cadastros, contas a pagar e faturamento.',
+          text: 'Atendimento ao público, cadastro de pacientes, contas a pagar e faturamento.',
         },
         {
           period: 'Até dez/2027',
           title: 'Análise e Desenvolvimento de Sistemas',
-          text: 'Graduação na Uninassau, em andamento.',
+          text: 'Uninassau, cursando o 2º período.',
         },
         {
           period: 'Agora',
@@ -178,14 +178,14 @@ export const content = {
       timelineTitle: 'Journey',
       timeline: [
         {
-          period: '2024 to 2025',
+          period: 'Jan 2024 to Aug 2025',
           title: 'Young Apprentice at UPA 24H Caruaru',
-          text: 'Customer service, records, accounts payable and billing.',
+          text: 'Customer service, patient registration, accounts payable and billing.',
         },
         {
           period: 'Until Dec 2027',
           title: 'Systems Analysis and Development',
-          text: 'Degree at Uninassau, in progress.',
+          text: 'Uninassau, in the 2nd semester.',
         },
         {
           period: 'Now',
