@@ -22,11 +22,15 @@ const Content = styled(Container)`
   display: flex;
   align-items: center;
   gap: 32px;
+
+  ${mobile} {
+    gap: 10px;
+  }
 `
 
 const Logo = styled.a`
   font-family: ${fonts.title};
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 700;
   letter-spacing: -0.03em;
   margin-right: auto;

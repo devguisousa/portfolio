@@ -1,6 +1,6 @@
 import styled from '@emotion/styled'
 import { keyframes } from '@emotion/react'
-import { motion, useMotionValue, useSpring } from 'motion/react'
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 import { ArrowDown, Download } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import { useLanguage } from '../languageContext'
@@ -157,12 +157,24 @@ const Core = styled.div`
   filter: blur(20px);
 `
 
-const Dev = styled.img`
-  position: relative;
-  width: 82%;
-  margin-top: 26%;
+const Floor = styled.div`
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 4%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(167, 139, 250, 0.45), transparent 70%);
+  filter: blur(8px);
+`
+
+const Dev = styled(motion.img)`
+  position: absolute;
+  left: 8%;
+  bottom: 9%;
+  width: 84%;
   image-rendering: pixelated;
-  mask-image: radial-gradient(ellipse 60% 60% at 50% 55%, black 55%, transparent 100%);
+  filter: drop-shadow(0 0 1px rgba(221, 214, 254, 0.7)) drop-shadow(0 0 14px rgba(139, 92, 246, 0.55));
 `
 
 const Facts = styled(motion.dl)`
@@ -220,6 +232,8 @@ export function Hero() {
   const mouseY = useMotionValue(0)
   const stageX = useSpring(mouseX, { stiffness: 60, damping: 18 })
   const stageY = useSpring(mouseY, { stiffness: 60, damping: 18 })
+  const devX = useTransform(stageX, (value) => value * 0.8)
+  const devY = useTransform(stageY, (value) => value * 0.8)
 
   function handleMouseMove(event: MouseEvent<HTMLElement>) {
     const centerX = window.innerWidth / 2
@@ -264,7 +278,14 @@ export function Hero() {
           <Core />
           <Ring />
           <Shine />
-          <Dev src="/img/dev-codando.gif" alt={text.hero.imageAlt} width={480} height={300} />
+          <Floor />
+          <Dev
+            src="/img/dev-codando.gif"
+            alt={text.hero.imageAlt}
+            width={447}
+            height={258}
+            style={{ x: devX, y: devY }}
+          />
         </Stage>
       </Grid>
 
