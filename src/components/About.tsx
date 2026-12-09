@@ -1,7 +1,8 @@
 import styled from '@emotion/styled'
 import { useLanguage } from '../languageContext'
 import { colors, fonts, mobile } from '../theme'
-import { Container, Section, SectionTitle } from './ui'
+import { PixelCreature } from './PixelCreature'
+import { Container, Section, SectionTitle, TitleRow } from './ui'
 
 const Grid = styled(Container)`
   display: grid;
@@ -84,7 +85,10 @@ export function About() {
     <Section id="sobre">
       <Grid>
         <div>
-          <SectionTitle>{text.about.title}</SectionTitle>
+          <TitleRow>
+            <SectionTitle>{text.about.title}</SectionTitle>
+            <PixelCreature name="lagarta" pixel={3} delay={0.8} />
+          </TitleRow>
           {text.about.paragraphs.map((paragraph) => (
             <Paragraph key={paragraph}>{paragraph}</Paragraph>
           ))}

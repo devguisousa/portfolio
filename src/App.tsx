@@ -8,6 +8,7 @@ import { Hero } from './components/Hero'
 import { Projects } from './components/Projects'
 import { Stack } from './components/Stack'
 import { Container } from './components/ui'
+import { Walkers } from './components/Walkers'
 import { useLanguage } from './languageContext'
 import { colors } from './theme'
 
@@ -28,7 +29,8 @@ const Spotlight = styled(motion.div)`
 `
 
 const Footer = styled.footer`
-  margin-top: 96px;
+  position: relative;
+  margin-top: 140px;
   padding: 28px 0;
   border-top: 1px solid ${colors.border};
   color: ${colors.muted};
@@ -58,6 +60,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer>
+        <Walkers />
         <Container>{text.footer}</Container>
       </Footer>
     </Page>

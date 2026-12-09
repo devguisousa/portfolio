@@ -1,13 +1,15 @@
 import styled from '@emotion/styled'
 import { keyframes } from '@emotion/react'
 import { mobile } from '../theme'
+import { PixelCreature } from './PixelCreature'
+import type { CreatureName } from './PixelCreature'
 
-const creatures = [
-  { name: 'fantasma', angle: 25, width: 12 },
-  { name: 'morcego', angle: 100, width: 18 },
-  { name: 'olho', angle: 165, width: 11 },
-  { name: 'gato', angle: 230, width: 13 },
-  { name: 'slime', angle: 300, width: 14 },
+const creatures: { name: CreatureName; angle: number }[] = [
+  { name: 'fantasma', angle: 25 },
+  { name: 'morcego', angle: 100 },
+  { name: 'olho', angle: 165 },
+  { name: 'gato', angle: 230 },
+  { name: 'slime', angle: 300 },
 ]
 
 const spin = keyframes`
@@ -19,16 +21,6 @@ const spin = keyframes`
 const spinBack = keyframes`
   to {
     transform: rotate(-360deg);
-  }
-`
-
-const float = keyframes`
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -6px;
   }
 `
 
@@ -64,12 +56,6 @@ const Runner = styled.div`
 
 const Upright = styled.div`
   animation: ${spinBack} 90s linear infinite;
-`
-
-const Sprite = styled.img`
-  image-rendering: pixelated;
-  filter: drop-shadow(0 0 1px rgba(221, 214, 254, 0.8)) drop-shadow(0 0 8px rgba(139, 92, 246, 0.8));
-  animation: ${float} 3s ease-in-out infinite;
 
   ${mobile} {
     scale: 0.7;
@@ -78,17 +64,12 @@ const Sprite = styled.img`
 
 export function Creatures() {
   return (
-    <Orbit aria-hidden="true">
+    <Orbit>
       {creatures.map((creature, index) => (
         <Slot key={creature.name} style={{ transform: `rotate(${creature.angle}deg) translateX(52cqi)` }}>
           <Runner>
             <Upright style={{ rotate: `${-creature.angle}deg` }}>
-              <Sprite
-                src={`/img/monstros/${creature.name}.svg`}
-                alt=""
-                width={creature.width * 4}
-                style={{ animationDelay: `${index * 0.6}s` }}
-              />
+              <PixelCreature name={creature.name} delay={index * 0.6} />
             </Upright>
           </Runner>
         </Slot>

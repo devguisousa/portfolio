@@ -6,6 +6,7 @@ import { useLanguage } from '../languageContext'
 import { links } from '../data/links'
 import { colors, fonts, mobile } from '../theme'
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './BrandIcons'
+import { PixelCreature } from './PixelCreature'
 import { Container, GhostButton, PrimaryButton, Section } from './ui'
 
 const Box = styled.div`
@@ -34,6 +35,26 @@ const Box = styled.div`
   ${mobile} {
     padding: 48px 24px 180px;
   }
+`
+
+const Friends = styled.div`
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 280px;
+  height: 280px;
+  transform-origin: bottom right;
+  pointer-events: none;
+
+  ${mobile} {
+    scale: 0.6;
+  }
+`
+
+const Friend = styled.div`
+  position: absolute;
+  z-index: 1;
+  pointer-events: auto;
 `
 
 const Title = styled.h2`
@@ -105,6 +126,17 @@ export function Contact() {
     <Section id="contato">
       <Container>
         <Box>
+          <Friends>
+            <Friend style={{ right: 214, bottom: 45 }}>
+              <PixelCreature name="slime" pixel={3} />
+            </Friend>
+            <Friend style={{ right: 166, bottom: 164 }}>
+              <PixelCreature name="fantasma" pixel={3} delay={0.7} />
+            </Friend>
+            <Friend style={{ right: 44, bottom: 217 }}>
+              <PixelCreature name="olho" pixel={3} delay={1.4} />
+            </Friend>
+          </Friends>
           <Title>{text.contact.title}</Title>
           <Text>{text.contact.text}</Text>
 

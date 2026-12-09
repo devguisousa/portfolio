@@ -1,3 +1,5 @@
+import type { CreatureName } from '../components/PixelCreature'
+
 export type ProjectLink = {
   label: 'live' | 'swagger' | 'code' | 'apiCode' | 'frontCode'
   url: string
@@ -7,6 +9,7 @@ export type Project = {
   id: 'fluxo' | 'estoque' | 'academia'
   name: string
   image: string
+  creature: CreatureName
   tags: string[]
   links: ProjectLink[]
 }
@@ -16,6 +19,7 @@ export const projects: Project[] = [
     id: 'fluxo',
     name: 'Fluxo',
     image: '/img/fluxo.webp',
+    creature: 'aranha',
     tags: ['TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'React'],
     links: [
       { label: 'live', url: 'https://sistema-financeiro-front-nine.vercel.app' },
@@ -27,6 +31,7 @@ export const projects: Project[] = [
     id: 'estoque',
     name: 'Sistema de Estoque',
     image: '/img/estoque.webp',
+    creature: 'robo',
     tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker', 'JUnit'],
     links: [
       { label: 'swagger', url: 'https://sistemaestoque-java-4ac8.onrender.com/swagger-ui/index.html' },
@@ -37,6 +42,7 @@ export const projects: Project[] = [
     id: 'academia',
     name: 'Academia API',
     image: '/img/academia-api.webp',
+    creature: 'gato',
     tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Docker', 'JUnit'],
     links: [{ label: 'code', url: 'https://github.com/devguisousa/Academia_api' }],
   },

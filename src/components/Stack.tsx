@@ -1,7 +1,8 @@
 import styled from '@emotion/styled'
 import { useLanguage } from '../languageContext'
 import { colors, fonts, mobile } from '../theme'
-import { Container, Section, SectionTitle } from './ui'
+import { PixelCreature } from './PixelCreature'
+import { Container, Section, SectionTitle, TitleRow } from './ui'
 
 const Groups = styled.div`
   margin-top: 40px;
@@ -55,7 +56,10 @@ export function Stack() {
   return (
     <Section id="tecnologias">
       <Container>
-        <SectionTitle>{text.stack.title}</SectionTitle>
+        <TitleRow>
+          <SectionTitle>{text.stack.title}</SectionTitle>
+          <PixelCreature name="morcego" pixel={3} delay={1.4} />
+        </TitleRow>
         <Groups>
           {text.stack.groups.map((group) => (
             <Group key={group.name}>

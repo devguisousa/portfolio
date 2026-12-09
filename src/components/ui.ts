@@ -24,6 +24,12 @@ export const SectionTitle = styled.h2`
   letter-spacing: -0.02em;
 `
 
+export const TitleRow = styled.div`
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+`
+
 export const SectionText = styled.p`
   margin-top: 12px;
   max-width: 560px;

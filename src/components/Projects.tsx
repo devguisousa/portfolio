@@ -4,7 +4,8 @@ import { useLanguage } from '../languageContext'
 import { filaZero, projects } from '../data/projects'
 import { colors, fonts, mobile } from '../theme'
 import { ProjectCard } from './ProjectCard'
-import { Container, Section, SectionText, SectionTitle } from './ui'
+import { PixelCreature } from './PixelCreature'
+import { Container, Section, SectionText, SectionTitle, TitleRow } from './ui'
 
 const List = styled.div`
   display: grid;
@@ -25,6 +26,7 @@ const MoreTitle = styled.h3`
 `
 
 const SmallCard = styled.a`
+  position: relative;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -35,7 +37,7 @@ const SmallCard = styled.a`
   background: ${colors.surface};
   transition: border-color 0.2s, background 0.2s;
 
-  img {
+  > img {
     width: 200px;
     flex-shrink: 0;
     border-radius: 10px;
@@ -71,7 +73,7 @@ const SmallCard = styled.a`
     flex-direction: column;
     align-items: flex-start;
 
-    img {
+    > img {
       width: 100%;
     }
 
@@ -79,6 +81,12 @@ const SmallCard = styled.a`
       display: none;
     }
   }
+`
+
+const Peeking = styled.div`
+  position: absolute;
+  left: 160px;
+  bottom: calc(100% - 6px);
 `
 
 const SmallTags = styled.p`
@@ -92,7 +100,10 @@ export function Projects() {
   return (
     <Section id="projetos">
       <Container>
-        <SectionTitle>{text.projects.title}</SectionTitle>
+        <TitleRow>
+          <SectionTitle>{text.projects.title}</SectionTitle>
+          <PixelCreature name="besouro" pixel={3} />
+        </TitleRow>
         <SectionText>{text.projects.subtitle}</SectionText>
 
         <List>
@@ -103,6 +114,9 @@ export function Projects() {
 
         <MoreTitle>{text.projects.moreTitle}</MoreTitle>
         <SmallCard href={filaZero.url} target="_blank" rel="noreferrer">
+          <Peeking>
+            <PixelCreature name="cogumelo" pixel={3} delay={0.4} />
+          </Peeking>
           <img src={filaZero.image} alt="" width={1280} height={800} loading="lazy" />
           <div>
             <h4>{filaZero.name}</h4>

@@ -1,4 +1,5 @@
 import styled from '@emotion/styled'
+import { keyframes } from '@emotion/react'
 import { motion, useMotionTemplate, useMotionValue } from 'motion/react'
 import { ArrowUpRight, Check } from 'lucide-react'
 import type { MouseEvent } from 'react'
@@ -6,7 +7,18 @@ import { useLanguage } from '../languageContext'
 import type { Project } from '../data/projects'
 import { colors, fonts, mobile } from '../theme'
 import { GithubIcon } from './BrandIcons'
+import { PixelCreature } from './PixelCreature'
 import { GhostButton, PrimaryButton } from './ui'
+
+const swing = keyframes`
+  0%,
+  100% {
+    rotate: -6deg;
+  }
+  50% {
+    rotate: 6deg;
+  }
+`
 
 const Card = styled.article<{ reverse: boolean }>`
   display: grid;
@@ -54,6 +66,32 @@ const Light = styled(motion.div)`
   div:hover > & {
     opacity: 1;
   }
+`
+
+const Hanging = styled.div`
+  position: absolute;
+  z-index: 2;
+  top: -70px;
+  right: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: ${swing} 4s ease-in-out infinite;
+
+  &::before {
+    content: '';
+    width: 1px;
+    height: 66px;
+    background: linear-gradient(transparent, ${colors.lilac});
+  }
+`
+
+const Sitting = styled.div`
+  position: absolute;
+  z-index: 2;
+  right: 40px;
+  bottom: calc(100% - 6px);
 `
 
 const BrowserDots = styled.div`
@@ -152,6 +190,15 @@ export function ProjectCard({ project, reverse }: ProjectCardProps) {
     <Card reverse={reverse}>
       <Frame onMouseMove={handleMouseMove}>
         <Light style={{ background: lightBackground }} />
+        {project.creature === 'aranha' ? (
+          <Hanging>
+            <PixelCreature name="aranha" pixel={3} />
+          </Hanging>
+        ) : (
+          <Sitting>
+            <PixelCreature name={project.creature} pixel={3} />
+          </Sitting>
+        )}
         <BrowserDots>
           <span />
           <span />
