@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Resume - Guilherme Fortaleza de Sousa</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Guilherme Fortaleza de Sousa</h1>
+      <p class="cargo">Back End Developer | Java, Spring Boot, TypeScript</p>
+      <p class="contato">
+        Caruaru, Brazil | +55 81 99191-1658 | guisousaft@gmail.com<br />
+        linkedin.com/in/guilhermesousa-dev | github.com/devguisousa | guilhermesousa-dev.vercel.app
+      </p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        Systems Analysis and Development student focused on back end with Java and Spring Boot. I build REST APIs with JWT
+        and refresh token authentication, business rules, automated tests, Docker and deployment. I also build APIs with
+        TypeScript, Express and Prisma. Looking for an internship or junior back end role.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <h3>Systems Analysis and Development <span>Uninassau | expected Dec 2027</span></h3>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="item">
+        <h3>Young Apprentice <span>UPA 24H Caruaru (emergency care unit) | 2024 to 2025</span></h3>
+        <p>Customer service, records, accounts payable and billing.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="item">
+        <h3>Inventory System <span>Java 21, Spring Boot, PostgreSQL, Docker</span></h3>
+        <ul>
+          <li>Inventory REST API with products, suppliers, customers, purchases and sales, deployed on Render with Swagger.</li>
+          <li>JWT login, rotating refresh token stored as a SHA-256 hash and rate limiting with Bucket4j.</li>
+          <li>Tests with JUnit 5, Mockito and MockMvc, running on GitHub Actions.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Fluxo, personal finance app <span>TypeScript, Express, Prisma, PostgreSQL, React</span></h3>
+        <ul>
+          <li>Accounts, transactions, transfers, bills and receivables with partial payments.</li>
+          <li>Data isolated per user, ADMIN and USER roles and tests with Vitest.</li>
+          <li>API on Vercel with a Neon database and a live React front end.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Gym Management System <span>Java 21, Spring Boot, PostgreSQL, Redis, Stripe, React</span></h3>
+        <ul>
+          <li>Members, plans, enrollments, monthly fees, payments, attendance, CrossFit classes and workouts.</li>
+          <li>Overdue fees flagged automatically and login lockout with Redis after 5 failed attempts.</li>
+          <li>CI/CD with GitHub Actions and image published to GitHub Container Registry.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Government APIs integration <span>Java 21, Spring Boot</span></h3>
+        <ul>
+          <li>Queries IBGE and the Central Bank of Brazil (IPCA, IGP-M, Selic and USD rate) with timeouts and standard errors.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <p><strong>Back end:</strong> Java, Spring Boot, Spring Security, JPA/Hibernate, Node.js, TypeScript, Express, Prisma</p>
+      <p><strong>Databases:</strong> PostgreSQL, MongoDB, Redis</p>
+      <p><strong>Testing and docs:</strong> JUnit, Mockito, Vitest, Swagger</p>
+      <p><strong>Tools:</strong> Git, GitHub, Docker, GitHub Actions, Linux</p>
+      <p><strong>Learning:</strong> Kafka, RabbitMQ and Nginx</p>
+      <p><strong>Languages:</strong> Portuguese (native)</p>
+    </section>
+  </body>
+</html>
