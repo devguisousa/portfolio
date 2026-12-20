@@ -117,6 +117,26 @@ export function Toolbar({ mode, creature, onSwitchMode, onChangeCreature }: Tool
   const { accent, setAccent, time, toggleTime } = useTheme()
   const [open, setOpen] = useState(false)
   const barRef = useRef<HTMLDivElement>(null)
+  const [draft, setDraft] = useState<string | null>(null)
+  const pending = useRef<string | null>(null)
+  const scheduled = useRef(0)
+
+  function chooseColor(color: string) {
+    setDraft(null)
+    setAccent(color)
+  }
+
+  function pickColor(color: string) {
+    setDraft(color)
+    pending.current = color
+    if (scheduled.current) {
+      return
+    }
+    scheduled.current = window.setTimeout(() => {
+      scheduled.current = 0
+      setAccent(pending.current!)
+    }, 120)
+  }
 
   useEffect(() => {
     if (!open) {
@@ -176,14 +196,14 @@ export function Toolbar({ mode, creature, onSwitchMode, onChangeCreature }: Tool
           <Title>{text.ui.color}</Title>
           <Swatches>
             {accentPresets.map((color) => (
-              <Swatch key={color} type="button" style={{ background: color }} aria-label={color} aria-pressed={accent === color} onClick={() => setAccent(color)} />
+              <Swatch key={color} type="button" style={{ background: color }} aria-label={color} aria-pressed={accent === color} onClick={() => chooseColor(color)} />
             ))}
           </Swatches>
           <CustomRow>
             {text.ui.customColor}
-            <input type="color" value={accent} onChange={(event) => setAccent(event.target.value)} />
+            <input type="color" value={draft ?? accent} onChange={(event) => pickColor(event.target.value)} />
           </CustomRow>
-          <ResetButton type="button" onClick={() => setAccent(defaultAccent)}>
+          <ResetButton type="button" onClick={() => chooseColor(defaultAccent)}>
             <RotateCcw size={16} />
             {text.ui.resetColor}
           </ResetButton>

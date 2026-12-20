@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useDeferredValue, useEffect, useRef } from 'react'
 import styled from '@emotion/styled'
 import { creatures } from '../data/creatures'
 import { reduceMotion } from '../reduceMotion'
@@ -62,7 +62,8 @@ const walkers = ['slime', 'gato', 'robo'] as const
 
 export function PixelCity() {
   const ref = useRef<HTMLCanvasElement>(null)
-  const { accent, time } = useTheme()
+  const { accent: currentAccent, time } = useTheme()
+  const accent = useDeferredValue(currentAccent)
 
   useEffect(() => {
     const canvas = ref.current!
