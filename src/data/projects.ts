@@ -51,6 +51,7 @@ export const projects: Project[] = [
 export const filaZero = {
   name: 'Fila Zero',
   image: '/img/fila-zero.webp',
+  creature: 'cogumelo' as const,
   tags: ['HTML', 'CSS', 'JavaScript'],
   url: 'https://github.com/devguisousa/fila-zero',
 }

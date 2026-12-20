@@ -1,21 +1,20 @@
 import styled from '@emotion/styled'
 import { keyframes } from '@emotion/react'
+import { creatures } from '../data/creatures'
+import { PixelArt } from './PixelArt'
 
-const widths = {
-  fantasma: 12,
-  morcego: 18,
-  olho: 11,
-  gato: 13,
-  slime: 14,
-  besouro: 13,
-  lagarta: 18,
-  aranha: 13,
-  cogumelo: 12,
-  robo: 12,
-  caveira: 11,
+export type CreatureName = keyof typeof creatures
+
+const creatureColors = {
+  o: '#0d0818',
+  a: 'color-mix(in srgb, var(--accent) 50%, #000000)',
+  b: 'var(--accent)',
+  c: 'color-mix(in srgb, var(--accent) 45%, #ffffff)',
+  p: '#f472b6',
+  w: '#f5f3ff',
+  g: '#4ade80',
+  y: '#22d3ee',
 }
-
-export type CreatureName = keyof typeof widths
 
 const float = keyframes`
   0%,
@@ -27,14 +26,19 @@ const float = keyframes`
   }
 `
 
-const Sprite = styled.img`
+const Sprite = styled.span`
   display: block;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 0 1px rgba(221, 214, 254, 0.8)) drop-shadow(0 0 8px rgba(139, 92, 246, 0.8));
+  width: fit-content;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.75));
   animation: ${float} 3s ease-in-out infinite;
   transition: scale 0.2s;
 
-  &:hover {
+  svg {
+    display: block;
+  }
+
+  button:hover > &,
+  button:focus-visible > & {
     scale: 1.2;
   }
 `
@@ -48,13 +52,8 @@ type PixelCreatureProps = {
 
 export function PixelCreature({ name, pixel = 4, delay = 0, className }: PixelCreatureProps) {
   return (
-    <Sprite
-      className={className}
-      src={`/img/monstros/${name}.svg`}
-      alt=""
-      aria-hidden="true"
-      width={widths[name] * pixel}
-      style={{ animationDelay: `${delay}s` }}
-    />
+    <Sprite className={className} style={{ animationDelay: `${delay}s` }} aria-hidden="true">
+      <PixelArt rows={creatures[name]} colors={creatureColors} pixel={pixel} />
+    </Sprite>
   )
 }

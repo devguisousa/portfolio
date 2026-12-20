@@ -1,68 +1,51 @@
-import styled from '@emotion/styled'
-import { motion, useMotionTemplate, useMotionValue } from 'motion/react'
-import type { MouseEvent } from 'react'
-import { About } from './components/About'
-import { Contact } from './components/Contact'
-import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { Projects } from './components/Projects'
-import { Stack } from './components/Stack'
-import { Container } from './components/ui'
-import { Walkers } from './components/Walkers'
-import { useLanguage } from './languageContext'
-import { colors } from './theme'
-
-const Page = styled.div`
-  position: relative;
-  min-height: 100vh;
-`
-
-const Spotlight = styled(motion.div)`
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  @media (hover: none) {
-    display: none;
-  }
-`
-
-const Footer = styled.footer`
-  position: relative;
-  margin-top: 140px;
-  padding: 28px 0;
-  border-top: 1px solid ${colors.border};
-  color: ${colors.muted};
-  font-size: 0.875rem;
-`
+import { useEffect, useState } from 'react'
+import { MotionConfig } from 'motion/react'
+import { Cursor } from './components/Cursor'
+import { EasyPage } from './components/EasyPage'
+import { Entry } from './components/Entry'
+import { Picker } from './components/Picker'
+import { PixelCurtain } from './components/PixelCurtain'
+import type { CreatureName } from './components/PixelCreature'
+import { Toolbar } from './components/Toolbar'
+import type { Mode } from './components/Toolbar'
+import { World } from './components/World'
+import { reduceMotion } from './reduceMotion'
 
 export default function App() {
-  const { text } = useLanguage()
-  const mouseX = useMotionValue(-1000)
-  const mouseY = useMotionValue(-1000)
-  const spotlight = useMotionTemplate`radial-gradient(500px circle at ${mouseX}px ${mouseY}px, rgba(139, 92, 246, 0.08), transparent 80%)`
+  const [mode, setMode] = useState<Mode | null>(null)
+  const [creature, setCreature] = useState<CreatureName | null>(null)
+  const [covering, setCovering] = useState(false)
 
-  function handleMouseMove(event: MouseEvent<HTMLDivElement>) {
-    mouseX.set(event.clientX)
-    mouseY.set(event.clientY)
+  useEffect(() => {
+    document.documentElement.dataset.mode = mode ?? 'pixel'
+    window.scrollTo(0, 0)
+  }, [mode])
+
+  function withCurtain(change: () => void) {
+    if (reduceMotion) {
+      change()
+      return
+    }
+    setCovering(true)
+    setTimeout(() => {
+      change()
+      setCovering(false)
+    }, 520)
   }
 
   return (
-    <Page onMouseMove={handleMouseMove}>
-      <Spotlight style={{ background: spotlight }} />
-      <Header />
-      <main>
-        <Hero />
-        <Projects />
-        <About />
-        <Stack />
-        <Contact />
-      </main>
-      <Footer>
-        <Walkers />
-        <Container>{text.footer}</Container>
-      </Footer>
-    </Page>
+    <MotionConfig reducedMotion="user">
+      {mode !== 'easy' && <Cursor />}
+      {mode === null && <Entry onPick={(next) => withCurtain(() => setMode(next))} />}
+      {mode === 'easy' && <EasyPage />}
+      {mode === 'pixel' && (creature ? <World creature={creature} /> : <Picker onPick={(name) => withCurtain(() => setCreature(name))} />)}
+      <Toolbar
+        mode={mode}
+        creature={creature}
+        onSwitchMode={() => withCurtain(() => setMode(mode === 'pixel' ? 'easy' : 'pixel'))}
+        onChangeCreature={() => withCurtain(() => setCreature(null))}
+      />
+      <PixelCurtain on={covering} />
+    </MotionConfig>
   )
 }
