@@ -43,7 +43,7 @@ const Layout = styled.div`
   gap: 64px;
 
   ${mobile} {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 36px;
   }

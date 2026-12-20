@@ -287,6 +287,10 @@ const Hud = styled.header`
   top: 14px;
   z-index: 20;
   pointer-events: none;
+
+  ${mobile} {
+    top: 70px;
+  }
 `
 
 const Title = styled.div`
@@ -309,7 +313,7 @@ const Title = styled.div`
 
   ${mobile} {
     small {
-      max-width: 200px;
+      max-width: 240px;
     }
   }
 `
@@ -382,6 +386,7 @@ const Menu = styled.nav`
   border: 2px solid ${colors.border};
   background: ${colors.surface};
   pointer-events: auto;
+  max-width: 100%;
 
   button {
     width: 44px;
@@ -389,6 +394,18 @@ const Menu = styled.nav`
     display: grid;
     place-items: center;
     border: 2px solid transparent;
+  }
+
+  ${mobile} {
+    gap: 2px;
+    padding: 4px;
+
+    button {
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto;
+      height: 42px;
+    }
   }
 
   button:hover,

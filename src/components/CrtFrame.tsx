@@ -31,6 +31,7 @@ const flicker = keyframes`
 
 const Frame = styled.figure`
   position: relative;
+  max-width: 100%;
   display: grid;
   justify-items: center;
   filter: drop-shadow(0 0 40px color-mix(in srgb, var(--accent) 35%, transparent)) drop-shadow(10px 10px 0 rgba(0, 0, 0, 0.55));

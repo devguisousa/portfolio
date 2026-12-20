@@ -192,6 +192,10 @@ const Roster = styled.section`
   grid-template-columns: repeat(${columns}, minmax(0, 1fr));
   align-content: center;
   gap: 12px;
+
+  ${mobile} {
+    gap: 8px;
+  }
 `
 
 const Tile = styled(motion.button)`
@@ -209,6 +213,10 @@ const Tile = styled(motion.button)`
     font-size: 0.625rem;
     text-transform: uppercase;
     color: ${colors.muted};
+
+    ${mobile} {
+      font-size: 0.5rem;
+    }
   }
 
   &:hover {

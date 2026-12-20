@@ -154,7 +154,7 @@ const FooterTop = styled.div`
   ${mobile} {
     grid-template-columns: 1fr 1fr;
 
-    & > :first-of-type {
+    & > :first-child {
       grid-column: 1 / -1;
     }
   }

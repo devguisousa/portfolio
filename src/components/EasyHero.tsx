@@ -74,6 +74,11 @@ const Content = styled.div`
   max-width: 860px;
   padding: 48px 24px 120px;
   text-align: center;
+
+  ${mobile} {
+    gap: 18px;
+    padding: 56px 20px 168px;
+  }
 `
 
 const Dot = styled.span`
@@ -130,6 +135,16 @@ const Actions = styled.div`
   justify-content: center;
   gap: 24px;
   margin-top: 6px;
+
+  ${mobile} {
+    display: grid;
+    width: min(100%, 300px);
+    gap: 14px;
+
+    a {
+      justify-content: center;
+    }
+  }
 `
 
 const drop = keyframes`
