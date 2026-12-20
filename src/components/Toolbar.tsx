@@ -255,11 +255,9 @@ export function Toolbar({ mode, creature, sceneId, onSwitchScene, onSwitchMode, 
             {mode === 'pixel' ? <BookOpen size={20} /> : <Gamepad2 size={20} />}
           </Button>
         )}
-        {mode && (
-          <Button type="button" onClick={toggleTime} aria-label={time === 'night' ? text.easy.day : text.easy.night} title={time === 'night' ? text.easy.day : text.easy.night}>
-            {time === 'night' ? <Sun size={20} /> : <Moon size={20} />}
-          </Button>
-        )}
+        <Button type="button" onClick={toggleTime} aria-label={time === 'night' ? text.easy.day : text.easy.night} title={time === 'night' ? text.easy.day : text.easy.night}>
+          {time === 'night' ? <Sun size={20} /> : <Moon size={20} />}
+        </Button>
         <Button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={text.ui.color} title={text.ui.color}>
           <Palette size={20} />
         </Button>

@@ -26,6 +26,16 @@ const Screen = styled.main`
     z-index: -1;
     background: radial-gradient(70% 70% at 50% 45%, rgba(8, 9, 12, 0.82), rgba(8, 9, 12, 0.35));
   }
+
+  html[data-time='day'] &::after {
+    background: radial-gradient(70% 70% at 50% 45%, rgba(238, 240, 245, 0.85), rgba(238, 240, 245, 0.2));
+  }
+
+  html[data-time='day'] & {
+    --text: #14151b;
+    --muted: #4a4d5c;
+    color: var(--text);
+  }
 `
 
 const Back = styled.div`
@@ -78,6 +88,10 @@ const Badge = styled.p`
     background: ${colors.accent};
   }
 
+  html[data-time='day'] & {
+    background: rgba(255, 255, 255, 0.8);
+  }
+
   ${mobile} {
     justify-self: center;
   }
@@ -90,6 +104,10 @@ const Name = styled.h1`
   line-height: 1;
   text-transform: uppercase;
   text-shadow: 5px 5px 0 rgba(0, 0, 0, 0.6);
+
+  html[data-time='day'] & {
+    text-shadow: 5px 5px 0 rgba(20, 21, 27, 0.15);
+  }
 `
 
 const Role = styled.p`
@@ -147,6 +165,10 @@ const Option = styled.button`
   padding: 16px 20px 16px 16px;
   background: #121318;
   text-align: left;
+
+  html[data-time='day'] & {
+    background: #ffffff;
+  }
 
   strong {
     display: block;
