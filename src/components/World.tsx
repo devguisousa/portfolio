@@ -2,8 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import styled from '@emotion/styled'
 import { keyframes } from '@emotion/react'
-import { getDoor, getGuardian, getLabel, npcs, places, pond, roads, scenery, start, world } from '../data/places'
+import { getDoor, getGuardian, getLabel } from '../data/places'
 import type { Place, PlaceId } from '../data/places'
+import type { Scene } from '../data/scenes'
 import { useLanguage } from '../languageContext'
 import { reduceMotion } from '../reduceMotion'
 import { colors, fonts, mobile } from '../theme'
@@ -34,7 +35,7 @@ function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value))
 }
 
-function keepInside(point: { x: number; y: number }) {
+function keepInside(point: { x: number; y: number }, world: Scene['world']) {
   return { x: clamp(point.x, 40, world.width - 40), y: clamp(point.y, 80, world.height - 20) }
 }
 
@@ -86,8 +87,6 @@ const Island = styled.div`
   position: absolute;
   left: 0;
   top: 0;
-  width: ${world.width}px;
-  height: ${world.height}px;
   border: 4px solid ${colors.accent};
   background-color: #1f4a2e;
   background-image: radial-gradient(#2c6339 1.5px, transparent 2px), radial-gradient(#275a34 1.5px, transparent 2px);
@@ -418,9 +417,11 @@ const Menu = styled.nav`
 
 type WorldProps = {
   creature: CreatureName
+  scene: Scene
 }
 
-export function World({ creature }: WorldProps) {
+export function World({ creature, scene }: WorldProps) {
+  const { world, start, places, roads, pond, scenery, npcs } = scene
   const { text } = useLanguage()
   const [openId, setOpenId] = useState<PlaceId | null>(null)
   const [nearId, setNearId] = useState<PlaceId | null>(null)
@@ -440,7 +441,7 @@ export function World({ creature }: WorldProps) {
   const nearRef = useRef<PlaceId | null>(null)
   const npcRefs = useRef<(HTMLDivElement | null)[]>([])
   const [talking, setTalking] = useState<number | null>(null)
-  const visibleNpcs = useMemo(() => npcs.map((npc, phrase) => ({ ...npc, phrase })).filter((npc) => npc.name !== creature), [creature])
+  const visibleNpcs = useMemo(() => npcs.map((npc, phrase) => ({ ...npc, phrase })).filter((npc) => npc.name !== creature), [creature, npcs])
 
   const openPlace = useCallback((id: PlaceId) => {
     openRef.current = id
@@ -543,10 +544,13 @@ export function World({ creature }: WorldProps) {
 
         const length = Math.hypot(dx, dy)
         if (length > 0) {
-          position.current = keepInside({
-            x: position.current.x + (dx / length) * step,
-            y: position.current.y + (dy / length) * step,
-          })
+          position.current = keepInside(
+            {
+              x: position.current.x + (dx / length) * step,
+              y: position.current.y + (dy / length) * step,
+            },
+            world,
+          )
         }
       }
 
@@ -624,17 +628,20 @@ export function World({ creature }: WorldProps) {
 
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [openPlace, visibleNpcs])
+  }, [openPlace, visibleNpcs, world, places])
 
   function walkTo(event: PointerEvent<HTMLDivElement>) {
     if (openRef.current) {
       return
     }
     const rect = stageRef.current!.getBoundingClientRect()
-    target.current = keepInside({
-      x: event.clientX - rect.left + camera.current.x,
-      y: event.clientY - rect.top + camera.current.y,
-    })
+    target.current = keepInside(
+      {
+        x: event.clientX - rect.left + camera.current.x,
+        y: event.clientY - rect.top + camera.current.y,
+      },
+      world,
+    )
   }
 
   function walkToPlace(place: Place) {
@@ -653,15 +660,17 @@ export function World({ creature }: WorldProps) {
           <div />
           <div />
         </Stars>
-        <Island ref={islandRef}>
+        <Island ref={islandRef} style={{ width: world.width, height: world.height }}>
           {roads.map((road, index) => (
             <Road key={index} style={{ left: road.x, top: road.y, width: road.width, height: road.height }} />
           ))}
-          <Pond style={{ left: pond.x, top: pond.y, width: pond.width, height: pond.height }}>
-            <span style={{ left: 40, top: 34, width: 48 }} />
-            <span style={{ left: 120, top: 70, width: 64, animationDelay: '0.7s' }} />
-            <span style={{ left: 60, top: 100, width: 32, animationDelay: '1.3s' }} />
-          </Pond>
+          {pond && (
+            <Pond style={{ left: pond.x, top: pond.y, width: pond.width, height: pond.height }}>
+              <span style={{ left: 40, top: 34, width: 48 }} />
+              <span style={{ left: 120, top: 70, width: 64, animationDelay: '0.7s' }} />
+              <span style={{ left: 60, top: 100, width: 32, animationDelay: '1.3s' }} />
+            </Pond>
+          )}
           {scenery.map((item, index) => (
             <Scenery key={index} style={{ left: item.x, top: item.y, zIndex: item.y }}>
               <PixelArt rows={nature[item.type]} colors={spriteColors} pixel={item.type === 'tree' ? 6 : 4} />

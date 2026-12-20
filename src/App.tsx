@@ -6,6 +6,7 @@ import { Entry } from './components/Entry'
 import { Picker } from './components/Picker'
 import { PixelCurtain } from './components/PixelCurtain'
 import type { CreatureName } from './components/PixelCreature'
+import { scenes } from './data/scenes'
 import { Toolbar } from './components/Toolbar'
 import type { Mode } from './components/Toolbar'
 import { World } from './components/World'
@@ -38,7 +39,7 @@ export default function App() {
       {mode !== 'easy' && <Cursor />}
       {mode === null && <Entry onPick={(next) => withCurtain(() => setMode(next))} />}
       {mode === 'easy' && <EasyPage />}
-      {mode === 'pixel' && (creature ? <World creature={creature} /> : <Picker onPick={(name) => withCurtain(() => setCreature(name))} />)}
+      {mode === 'pixel' && (creature ? <World creature={creature} scene={scenes.village} /> : <Picker onPick={(name) => withCurtain(() => setCreature(name))} />)}
       <Toolbar
         mode={mode}
         creature={creature}
