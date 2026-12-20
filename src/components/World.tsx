@@ -8,6 +8,7 @@ import type { Scene } from '../data/scenes'
 import { useLanguage } from '../languageContext'
 import { reduceMotion } from '../reduceMotion'
 import { colors, fonts, mobile } from '../theme'
+import { Cars } from './Cars'
 import { Fireflies, Halo, Lighting, Sky } from './Atmosphere'
 import { Dialog } from './Dialog'
 import { Ground } from './Ground'
@@ -590,6 +591,7 @@ export function World({ creature, scene }: WorldProps) {
         </Stars>
         <Island ref={islandRef} data-ground={scene.ground} style={{ width: world.width, height: world.height }}>
           <Ground scene={scene} />
+          <Cars cars={scene.cars} />
           {visibleNpcs.map((npc, index) => (
             <Npc
               key={npc.name}

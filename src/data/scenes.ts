@@ -214,7 +214,16 @@ const city: Scene = {
     { name: 'olho', x: 700, y: 1365, range: 100, speed: 0.5 },
     { name: 'besouro', x: 2000, y: 1365, range: 40, speed: 0.7 },
   ],
-  cars: [],
+  cars: [
+    { y: 546, from: -300, to: 2700, duration: 22, delay: 0, color: 'accent' },
+    { y: 546, from: -300, to: 2700, duration: 22, delay: -11, color: 'white' },
+    { y: 578, from: 2700, to: -300, duration: 28, delay: -6, color: 'grey' },
+    { y: 578, from: 2700, to: -300, duration: 28, delay: -20, color: 'accent' },
+    { y: 1396, from: 2700, to: -300, duration: 24, delay: -3, color: 'white' },
+    { y: 1396, from: 2700, to: -300, duration: 24, delay: -15, color: 'grey' },
+    { y: 1428, from: -300, to: 2700, duration: 30, delay: -9, color: 'accent' },
+    { y: 1428, from: -300, to: 2700, duration: 30, delay: -24, color: 'white' },
+  ],
   roadStyle: 'asphalt',
   ground: 'concrete',
 }
