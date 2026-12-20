@@ -5,6 +5,7 @@ import { EasyPage } from './components/EasyPage'
 import { Entry } from './components/Entry'
 import { Picker } from './components/Picker'
 import { PixelCurtain } from './components/PixelCurtain'
+import { ScenePicker } from './components/ScenePicker'
 import type { CreatureName } from './components/PixelCreature'
 import { scenes } from './data/scenes'
 import type { SceneId } from './data/scenes'
@@ -22,6 +23,7 @@ export default function App() {
   const [creature, setCreature] = useState<CreatureName | null>(null)
   const [covering, setCovering] = useState(false)
   const [sceneId, setSceneId] = useState<SceneId>(getSavedScene)
+  const [sceneChosen, setSceneChosen] = useState(false)
 
   useEffect(() => {
     document.documentElement.dataset.mode = mode ?? 'pixel'
@@ -44,19 +46,33 @@ export default function App() {
     }, 520)
   }
 
+  function pickScene(id: SceneId) {
+    withCurtain(() => {
+      setSceneId(id)
+      setSceneChosen(true)
+    })
+  }
+
   return (
     <MotionConfig reducedMotion="user">
       {mode !== 'easy' && <Cursor />}
       {mode === null && <Entry onPick={(next) => withCurtain(() => setMode(next))} />}
       {mode === 'easy' && <EasyPage />}
-      {mode === 'pixel' && (creature ? <World key={sceneId} creature={creature} scene={scenes[sceneId]} /> : <Picker onPick={(name) => withCurtain(() => setCreature(name))} />)}
+      {mode === 'pixel' && !creature && <Picker onPick={(name) => withCurtain(() => setCreature(name))} />}
+      {mode === 'pixel' && creature && !sceneChosen && <ScenePicker creature={creature} initial={sceneId} onPick={pickScene} />}
+      {mode === 'pixel' && creature && sceneChosen && <World key={sceneId} creature={creature} scene={scenes[sceneId]} />}
       <Toolbar
         mode={mode}
-        creature={creature}
+        creature={sceneChosen ? creature : null}
         sceneId={sceneId}
         onSwitchScene={() => withCurtain(() => setSceneId(sceneId === 'village' ? 'city' : 'village'))}
         onSwitchMode={() => withCurtain(() => setMode(mode === 'pixel' ? 'easy' : 'pixel'))}
-        onChangeCreature={() => withCurtain(() => setCreature(null))}
+        onChangeCreature={() =>
+          withCurtain(() => {
+            setCreature(null)
+            setSceneChosen(false)
+          })
+        }
       />
       <PixelCurtain on={covering} />
     </MotionConfig>

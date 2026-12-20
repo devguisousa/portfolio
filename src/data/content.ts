@@ -66,6 +66,12 @@ export const content = {
       chooseTitle: 'Escolha seu monstrinho',
       play: 'Jogar',
       pickHint: 'Setas para escolher · Enter para jogar',
+      chooseScene: 'Escolha o cenário',
+      sceneHint: 'Setas para escolher · Enter para entrar',
+      scenes: {
+        village: { name: 'Vila', description: 'Casinhas, lagoa, moinho e vagalumes.' },
+        city: { name: 'Cidade', description: 'Prédios futuristas, carros e drones.' },
+      },
       stats: ['Velocidade', 'Charme', 'Debug'],
       creatureNames: {
         fantasma: 'Fantasma',
@@ -251,6 +257,12 @@ export const content = {
       chooseTitle: 'Choose your monster',
       play: 'Play',
       pickHint: 'Arrows to choose · Enter to play',
+      chooseScene: 'Choose the scene',
+      sceneHint: 'Arrows to choose · Enter to start',
+      scenes: {
+        village: { name: 'Village', description: 'Cottages, a pond, a windmill and fireflies.' },
+        city: { name: 'City', description: 'Futuristic towers, cars and drones.' },
+      },
       stats: ['Speed', 'Charm', 'Debug'],
       creatureNames: {
         fantasma: 'Ghost',

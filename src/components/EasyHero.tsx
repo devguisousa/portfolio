@@ -317,7 +317,7 @@ export function EasyHero() {
           </motion.div>
         </Content>
         <Coding initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.6 }}>
-          <img src="/img/dev-codando.gif" alt={text.hero.imageAlt} />
+          <img src="/img/dev-codando-cafe.gif" alt={text.hero.imageAlt} />
           <Mono as="figcaption">{text.easy.heroChip}</Mono>
         </Coding>
         <Peekers aria-hidden="true">
