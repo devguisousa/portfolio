@@ -25,7 +25,7 @@ const flicker = keyframes`
     opacity: 1;
   }
   97% {
-    opacity: 0.82;
+    opacity: 0.94;
   }
 `
 
@@ -56,6 +56,7 @@ const Screen = styled.div`
     display: block;
     width: 100%;
     image-rendering: pixelated;
+    filter: brightness(1.25) contrast(1.05);
   }
 
   &::before {
@@ -63,7 +64,7 @@ const Screen = styled.div`
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+    background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px);
     pointer-events: none;
   }
 
@@ -72,7 +73,7 @@ const Screen = styled.div`
     position: absolute;
     inset: 0;
     z-index: 2;
-    background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55));
+    background: radial-gradient(ellipse at center, transparent 70%, rgba(0, 0, 0, 0.3));
     pointer-events: none;
   }
 
