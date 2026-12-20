@@ -37,6 +37,7 @@ const Panel = styled.div`
   display: flex;
   flex-direction: column;
   background: ${colors.surface};
+  transition: background-color 0.8s, color 0.8s;
 `
 
 const Bar = styled.div`

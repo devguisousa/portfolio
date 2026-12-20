@@ -180,7 +180,7 @@ export function Toolbar({ mode, creature, onSwitchMode, onChangeCreature }: Tool
           {mode === 'pixel' ? <BookOpen size={20} /> : <Gamepad2 size={20} />}
         </Button>
       )}
-      {mode === 'easy' && (
+      {mode && (
         <Button type="button" onClick={toggleTime} aria-label={time === 'night' ? text.easy.day : text.easy.night} title={time === 'night' ? text.easy.day : text.easy.night}>
           {time === 'night' ? <Sun size={20} /> : <Moon size={20} />}
         </Button>

@@ -5,8 +5,8 @@ export const spriteColors = {
   r: 'var(--accent)',
   R: 'oklch(from var(--accent) calc(l * 0.65) c h)',
   d: '#0d0e10',
-  g: '#ffd966',
-  s: '#f4f4f6',
+  g: 'var(--window)',
+  s: 'var(--window)',
   l: '#9aa1aa',
   T: '#2f7d3f',
   t: '#4caf50',
@@ -161,3 +161,46 @@ export const pedestal = [
   '.oWWWWWWWWWWWWo.',
   '..oooooooooooo..',
 ]
+
+export const sun = [
+  '...ooooo...',
+  '.ooyyyyyoo.',
+  '.oyyyyyyyo.',
+  'oyyyyyyyyyo',
+  'oyyyyyyyyyo',
+  'oyyyyyyyyyo',
+  'oyyyyyyyyyo',
+  'oyyyyyyyyyo',
+  '.oyyyyyyyo.',
+  '.ooyyyyyoo.',
+  '...ooooo...',
+]
+
+export const moon = [
+  '....oooo...',
+  '..oommmmo..',
+  '.ommmmmo...',
+  '.ommmmo....',
+  'ommmmo.....',
+  'ommmmo.....',
+  'ommmmo.....',
+  '.ommmmo....',
+  '.ommmmmo...',
+  '..oommmmo..',
+  '....oooo...',
+]
+
+export const cloud = [
+  '....oooo........',
+  '..ooccccoo.ooo..',
+  '.occcccccooccco.',
+  'occcccccccccccco',
+  '.oooooooooooooo.',
+]
+
+export const skyColors = {
+  y: '#ffd23f',
+  o: '#e8a317',
+  m: '#e9e9eb',
+  c: '#ffffff',
+}

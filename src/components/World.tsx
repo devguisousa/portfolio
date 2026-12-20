@@ -8,6 +8,7 @@ import type { Scene } from '../data/scenes'
 import { useLanguage } from '../languageContext'
 import { reduceMotion } from '../reduceMotion'
 import { colors, fonts, mobile } from '../theme'
+import { Fireflies, Halo, Lighting, Sky } from './Atmosphere'
 import { Dialog } from './Dialog'
 import { Ground } from './Ground'
 import { PlaceBuilding } from './PlaceBuilding'
@@ -56,6 +57,14 @@ const Stars = styled.div`
     inset: 0;
   }
 
+  div {
+    transition: opacity 1s;
+  }
+
+  :root[data-time='day'] & > div {
+    opacity: 0;
+  }
+
   div:nth-of-type(1) {
     background-image: radial-gradient(2px 2px at 20px 30px, #8a8f98 50%, transparent 51%), radial-gradient(2px 2px at 140px 90px, #8a8f98 50%, transparent 51%);
     background-size: 190px 170px;
@@ -90,6 +99,12 @@ const Island = styled.div`
   border: 4px solid ${colors.accent};
   background-color: #1f4a2e;
   background-image: radial-gradient(#2c6339 1.5px, transparent 2px), radial-gradient(#275a34 1.5px, transparent 2px);
+  transition: background-color 0.8s;
+
+  :root[data-time='day'] & {
+    background-color: #4a9a50;
+    background-image: radial-gradient(#5db35f 1.5px, transparent 2px), radial-gradient(#53a858 1.5px, transparent 2px);
+  }
   background-size: 32px 32px, 32px 32px;
   background-position: 0 0, 16px 16px;
   box-shadow: 16px 16px 0 rgba(0, 0, 0, 0.55);
@@ -146,13 +161,6 @@ const Bubble = styled.p`
     margin-left: -5px;
     background: ${colors.text};
   }
-`
-
-const Vignette = styled.div`
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55));
 `
 
 const Player = styled.div`
@@ -284,6 +292,7 @@ const Menu = styled.nav`
   padding: 6px;
   border: 2px solid ${colors.border};
   background: ${colors.surface};
+  transition: background-color 0.8s, border-color 0.8s;
   pointer-events: auto;
   max-width: 100%;
 
@@ -354,6 +363,13 @@ export function World({ creature, scene }: WorldProps) {
   const closePlace = useCallback(() => {
     openRef.current = null
     setOpenId(null)
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.dataset.world = 'true'
+    return () => {
+      delete document.documentElement.dataset.world
+    }
   }, [])
 
   useEffect(() => {
@@ -557,6 +573,7 @@ export function World({ creature, scene }: WorldProps) {
     <>
       <Stage ref={stageRef} onPointerDown={walkTo}>
         <Stars ref={starsRef} aria-hidden="true">
+          <Sky />
           <div />
           <div />
         </Stars>
@@ -578,7 +595,9 @@ export function World({ creature, scene }: WorldProps) {
           {places.map((place) => (
             <PlaceBuilding key={place.id} place={place} near={nearId === place.id} label={getLabel(place.id, text)} onWalk={walkToPlace} />
           ))}
+          {scene.id === 'village' && <Fireflies width={world.width} height={world.height} />}
           <Player ref={playerRef}>
+            <Halo />
             <Body data-moving={moving} data-left={facingLeft}>
               <div>
                 <PixelCreature name={creature} pixel={3} />
@@ -586,7 +605,7 @@ export function World({ creature, scene }: WorldProps) {
             </Body>
           </Player>
         </Island>
-        <Vignette />
+        <Lighting />
       </Stage>
 
       <Hud>

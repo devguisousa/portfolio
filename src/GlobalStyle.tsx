@@ -29,6 +29,23 @@ const styles = css`
     --font-mono: 'JetBrains Mono', monospace;
     --radius: 0px;
     --control-border: var(--text);
+    --window: #ffd966;
+    --headlight: #fff3b0;
+  }
+
+  :root[data-time='day'] {
+    --window: #9ec8ec;
+    --headlight: #d9dde4;
+  }
+
+  :root[data-world][data-time='day'] {
+    --bg: #eef0f5;
+    --surface: #ffffff;
+    --surface-light: #f4f5f9;
+    --border: rgba(17, 18, 23, 0.12);
+    --text: #14151b;
+    --muted: #5d6070;
+    color-scheme: light;
   }
 
   :root[data-mode='easy'] {
@@ -83,6 +100,7 @@ const styles = css`
     font-size: 1rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 0.8s, color 0.8s;
   }
 
   img {
