@@ -29,6 +29,8 @@ export const content = {
       color: 'Cor do site',
       customColor: 'Outra cor',
       resetColor: 'Cor padrão',
+      toCity: 'Ir para a cidade',
+      toVillage: 'Ir para a vila',
     },
     easy: {
       intro: 'Crio APIs REST seguras e testadas, do banco de dados ao deploy. Também trabalho com TypeScript, Express e Prisma.',
@@ -207,6 +209,8 @@ export const content = {
       color: 'Site color',
       customColor: 'Another color',
       resetColor: 'Default color',
+      toCity: 'Go to the city',
+      toVillage: 'Go to the village',
     },
     easy: {
       intro: 'I build secure, tested REST APIs, from the database to deployment. I also work with TypeScript, Express and Prisma.',

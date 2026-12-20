@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import styled from '@emotion/styled'
-import { BookOpen, Gamepad2, Moon, Palette, RotateCcw, Sun } from 'lucide-react'
+import { BookOpen, Building2, Gamepad2, Moon, Palette, RotateCcw, Sun, Trees } from 'lucide-react'
 import { useLanguage } from '../languageContext'
+import type { SceneId } from '../data/scenes'
 import { accentPresets, colors, defaultAccent, fonts } from '../theme'
 import { useTheme } from '../themeContext'
 import { PixelCreature } from './PixelCreature'
@@ -108,11 +109,13 @@ const ResetButton = styled.button`
 type ToolbarProps = {
   mode: Mode | null
   creature: CreatureName | null
+  sceneId: SceneId
+  onSwitchScene: () => void
   onSwitchMode: () => void
   onChangeCreature: () => void
 }
 
-export function Toolbar({ mode, creature, onSwitchMode, onChangeCreature }: ToolbarProps) {
+export function Toolbar({ mode, creature, sceneId, onSwitchScene, onSwitchMode, onChangeCreature }: ToolbarProps) {
   const { text, language, toggleLanguage } = useLanguage()
   const { accent, setAccent, time, toggleTime } = useTheme()
   const [open, setOpen] = useState(false)
@@ -168,6 +171,16 @@ export function Toolbar({ mode, creature, onSwitchMode, onChangeCreature }: Tool
       {mode === 'pixel' && creature && (
         <Button type="button" onClick={onChangeCreature} aria-label={text.game.change} title={text.game.change}>
           <PixelCreature name={creature} pixel={2} />
+        </Button>
+      )}
+      {mode === 'pixel' && creature && (
+        <Button
+          type="button"
+          onClick={onSwitchScene}
+          aria-label={sceneId === 'village' ? text.ui.toCity : text.ui.toVillage}
+          title={sceneId === 'village' ? text.ui.toCity : text.ui.toVillage}
+        >
+          {sceneId === 'village' ? <Building2 size={20} /> : <Trees size={20} />}
         </Button>
       )}
       {mode && (
