@@ -13,11 +13,12 @@ const walk = keyframes`
 `
 
 const flip = keyframes`
-  0%,
-  49.99% {
+  0% {
     scale: 1 1;
   }
-  50%,
+  50% {
+    scale: -1 1;
+  }
   100% {
     scale: -1 1;
   }
@@ -41,7 +42,7 @@ const Mover = styled.div`
 `
 
 const Flipper = styled.div`
-  animation: ${flip} linear infinite;
+  animation: ${flip} step-end infinite;
 `
 
 type WalkerProps = {

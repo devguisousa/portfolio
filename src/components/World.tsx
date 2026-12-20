@@ -579,7 +579,7 @@ export function World({ creature }: WorldProps) {
         }
         const wave = (now / 1000) * npc.speed + index
         const npcX = npc.x + Math.sin(wave) * npc.range
-        element.style.transform = `translate3d(${npcX}px, ${npc.y}px, 0)`
+        element.style.transform = `translate3d(${Math.round(npcX)}px, ${npc.y}px, 0)`
         element.style.zIndex = String(npc.y)
         element.dataset.left = String(Math.cos(wave) < 0)
         if (Math.hypot(npcX - x, npc.y - y) < 90) {
@@ -602,8 +602,8 @@ export function World({ creature }: WorldProps) {
       }
 
       const stage = stageRef.current!
-      const camX = clamp(x - stage.clientWidth / 2, -world.margin, world.width + world.margin - stage.clientWidth)
-      const camY = clamp(y - stage.clientHeight / 2, -world.margin, world.height + world.margin - stage.clientHeight)
+      const camX = Math.round(clamp(x - stage.clientWidth / 2, -world.margin, world.width + world.margin - stage.clientWidth))
+      const camY = Math.round(clamp(y - stage.clientHeight / 2, -world.margin, world.height + world.margin - stage.clientHeight))
       camera.current = { x: camX, y: camY }
 
       if (!reduceMotion) {
@@ -612,7 +612,7 @@ export function World({ creature }: WorldProps) {
       }
 
       islandRef.current!.style.transform = `translate3d(${-camX}px, ${-camY}px, 0)`
-      playerRef.current!.style.transform = `translate3d(${x}px, ${y}px, 0)`
+      playerRef.current!.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`
       playerRef.current!.style.zIndex = String(Math.round(y))
       starsRef.current!.style.setProperty('--cam-x', String(camX))
       starsRef.current!.style.setProperty('--cam-y', String(camY))
