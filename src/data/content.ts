@@ -92,6 +92,10 @@ export const content = {
         'Cresço rápido, igual a vontade dele de aprender.',
         'Estou de olho nas suas requisições.',
         'Bug? Aqui não. Só eu mesmo.',
+        'Miau! Esse portfólio roda até no meu celular.',
+        'Bip bop. Compilei tudo em 0,3 segundos.',
+        'Tecendo uma API nova. Quer ver?',
+        'Devagar e sempre, igual commit pequeno.',
       ],
     },
     facts: [
@@ -272,6 +276,10 @@ export const content = {
         'I grow fast, like his will to learn.',
         "I'm watching your requests.",
         'Bugs? Not here. Just me.',
+        'Meow! This portfolio even runs on my phone.',
+        'Beep boop. I compiled everything in 0.3 seconds.',
+        'Weaving a new API. Want to see?',
+        'Slow and steady, like small commits.',
       ],
     },
     facts: [

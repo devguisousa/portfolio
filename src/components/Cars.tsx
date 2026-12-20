@@ -14,19 +14,39 @@ const drive = keyframes`
   }
 `
 
+const bob = keyframes`
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -5px;
+  }
+`
+
 const Vehicle = styled.div`
   position: absolute;
   left: 0;
-  margin-top: -14px;
   pointer-events: none;
   animation: ${drive} linear infinite;
   filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45));
+`
+
+const Float = styled.div`
+  animation: ${bob} 1.2s ease-in-out infinite alternate;
 `
 
 const bodyColors: Record<Car['color'], string> = {
   accent: 'var(--accent)',
   white: '#f4f4f6',
   grey: '#8a8f98',
+}
+
+const pixel = 4
+
+const layers: Record<Car['kind'], number> = {
+  hover: 0,
+  train: 2500,
+  drone: 3000,
 }
 
 type CarsProps = {
@@ -36,22 +56,31 @@ type CarsProps = {
 export function Cars({ cars }: CarsProps) {
   return (
     <>
-      {cars.map((car, index) => (
-        <Vehicle
-          key={index}
-          aria-hidden="true"
-          style={{
-            top: car.y,
-            zIndex: car.y,
-            animationDuration: `${car.duration}s`,
-            animationDelay: `${car.delay}s`,
-            '--from': `${car.from}px`,
-            '--to': `${car.to}px`,
-          } as CSSProperties}
-        >
-          <PixelArt rows={vehicles.car} colors={{ ...spriteColors, r: bodyColors[car.color] }} pixel={4} />
-        </Vehicle>
-      ))}
+      {cars.map((car, index) => {
+        const rows = vehicles[car.kind]
+        const colors = car.kind === 'hover' ? { ...spriteColors, r: bodyColors[car.color] } : spriteColors
+        const sprite = <PixelArt rows={rows} colors={colors} pixel={pixel} />
+
+        return (
+          <Vehicle
+            key={index}
+            aria-hidden="true"
+            style={
+              {
+                top: car.y,
+                marginTop: -(rows.length * pixel) / 2,
+                zIndex: layers[car.kind] || car.y,
+                animationDuration: `${car.duration}s`,
+                animationDelay: `${car.delay}s`,
+                '--from': `${car.from}px`,
+                '--to': `${car.to}px`,
+              } as CSSProperties
+            }
+          >
+            {car.kind === 'train' ? sprite : <Float>{sprite}</Float>}
+          </Vehicle>
+        )
+      })}
     </>
   )
 }
