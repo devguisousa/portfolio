@@ -44,6 +44,7 @@ const Grid = styled.div`
 
 const Slot = styled(motion.div)`
   position: relative;
+  isolation: isolate;
   padding-top: 40px;
   margin-top: -40px;
 
@@ -70,6 +71,7 @@ const Peek = styled.span`
   top: 44px;
   left: 40px;
   z-index: 0;
+  translate: 0 -45%;
   transition: translate 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
 
   div:hover > & {
