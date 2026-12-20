@@ -26,6 +26,7 @@ const bob = keyframes`
 const Vehicle = styled.div`
   position: absolute;
   left: 0;
+  translate: var(--from) 0;
   pointer-events: none;
   animation: ${drive} linear infinite;
   filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45));
