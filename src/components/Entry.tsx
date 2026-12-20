@@ -261,7 +261,7 @@ export function Entry({ onPick }: EntryProps) {
       </Back>
       <Layout>
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}>
-          <CrtFrame src="/img/dev-codando.gif" alt={text.hero.imageAlt} label={text.entry.live} width={300} />
+          <CrtFrame src="/img/dev-codando-cafe.gif" alt={text.hero.imageAlt} label={text.entry.live} width={300} />
         </motion.div>
         <Text>
           <Badge>{text.hero.badge}</Badge>
