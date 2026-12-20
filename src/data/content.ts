@@ -30,6 +30,7 @@ export const content = {
       customColor: 'Outra cor',
       resetColor: 'Cor padrão',
       toCity: 'Ir para a cidade',
+      menu: 'Opções',
       toVillage: 'Ir para a vila',
     },
     easy: {
@@ -214,6 +215,7 @@ export const content = {
       customColor: 'Another color',
       resetColor: 'Default color',
       toCity: 'Go to the city',
+      menu: 'Options',
       toVillage: 'Go to the village',
     },
     easy: {

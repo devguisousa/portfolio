@@ -1,87 +1,69 @@
 import type { CSSProperties } from 'react'
 import styled from '@emotion/styled'
 import { keyframes } from '@emotion/react'
-import type { Car } from '../data/scenes'
+import type { Vehicle } from '../data/scenes'
 import { spriteColors, vehicles } from '../data/sprites'
 import { PixelArt } from './PixelArt'
 
 const drive = keyframes`
   from {
-    translate: var(--from) 0;
+    offset-distance: 0%;
   }
   to {
-    translate: var(--to) 0;
+    offset-distance: 100%;
   }
 `
 
-const bob = keyframes`
-  from {
-    translate: 0 0;
-  }
-  to {
-    translate: 0 -5px;
-  }
-`
-
-const Vehicle = styled.div`
+const Moving = styled.div`
   position: absolute;
   left: 0;
-  translate: var(--from) 0;
+  top: 0;
+  offset-distance: var(--start);
   pointer-events: none;
   animation: ${drive} linear infinite;
   filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45));
+
+  svg {
+    display: block;
+  }
+
+  html[data-time='night'] &[data-kind='car'] {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent)) drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45));
+  }
 `
 
-const Float = styled.div`
-  animation: ${bob} 1.2s ease-in-out infinite alternate;
-`
-
-const bodyColors: Record<Car['color'], string> = {
+const bodyColors: Record<Vehicle['color'], string> = {
   accent: 'var(--accent)',
   white: '#f4f4f6',
   grey: '#8a8f98',
 }
 
-const pixel = 4
-
-const layers: Record<Car['kind'], number> = {
-  hover: 0,
-  train: 2500,
-  drone: 3000,
-}
-
 type CarsProps = {
-  cars: Car[]
+  vehicles: Vehicle[]
 }
 
-export function Cars({ cars }: CarsProps) {
+export function Cars({ vehicles: list }: CarsProps) {
   return (
     <>
-      {cars.map((car, index) => {
-        const rows = vehicles[car.kind]
-        const colors = car.kind === 'hover' ? { ...spriteColors, r: bodyColors[car.color] } : spriteColors
-        const sprite = <PixelArt rows={rows} colors={colors} pixel={pixel} />
-
-        return (
-          <Vehicle
-            key={index}
-            aria-hidden="true"
-            style={
-              {
-                top: car.y,
-                marginTop: -(rows.length * pixel) / 2,
-                zIndex: layers[car.kind] || car.y,
-                animationDuration: `${car.duration}s`,
-                animationDelay: `${car.delay}s`,
-                '--from': `${car.from}px`,
-                '--to': `${car.to}px`,
-              } as CSSProperties
-            }
-          >
-            {car.kind === 'train' ? sprite : <Float>{sprite}</Float>}
-          </Vehicle>
-        )
-      })}
+      {list.map((vehicle, index) => (
+        <Moving
+          key={index}
+          aria-hidden="true"
+          data-kind={vehicle.kind}
+          style={
+            {
+              zIndex: vehicle.kind === 'drone' ? 3000 : 5,
+              offsetPath: `path('${vehicle.path}')`,
+              offsetRotate: vehicle.kind === 'car' ? 'auto' : '0deg',
+              animationDuration: `${vehicle.duration}s`,
+              animationDelay: `${-vehicle.start * vehicle.duration}s`,
+              '--start': `${vehicle.start * 100}%`,
+            } as CSSProperties
+          }
+        >
+          <PixelArt rows={vehicles[vehicle.kind]} colors={{ ...spriteColors, r: bodyColors[vehicle.color] }} pixel={3} />
+        </Moving>
+      ))}
     </>
   )
 }

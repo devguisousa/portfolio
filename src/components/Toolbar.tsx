@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import styled from '@emotion/styled'
-import { BookOpen, Building2, Gamepad2, Moon, Palette, RotateCcw, Sun, Trees } from 'lucide-react'
+import { BookOpen, Building2, Gamepad2, Menu, Moon, Palette, RotateCcw, Sun, Trees, X } from 'lucide-react'
 import { useLanguage } from '../languageContext'
 import type { SceneId } from '../data/scenes'
-import { accentPresets, colors, defaultAccent, fonts } from '../theme'
+import { accentPresets, colors, defaultAccent, fonts, gameFrame, mobile } from '../theme'
 import { useTheme } from '../themeContext'
 import { PixelCreature } from './PixelCreature'
 import type { CreatureName } from './PixelCreature'
@@ -17,6 +17,25 @@ const Bar = styled.div`
   z-index: 40;
   display: flex;
   gap: 8px;
+`
+
+const Group = styled.div`
+  display: contents;
+
+  ${mobile} {
+    [data-world='true'] > & {
+      position: absolute;
+      top: 54px;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    [data-world='true'][data-open='true'] > & {
+      display: flex;
+    }
+  }
 `
 
 const Button = styled.button`
@@ -38,6 +57,28 @@ const Button = styled.button`
     background: ${colors.accent};
     color: ${colors.onAccent};
   }
+
+  html[data-mode='pixel'] & {
+    ${gameFrame}
+    color: ${colors.text};
+  }
+
+  html[data-mode='pixel'] &:hover,
+  html[data-mode='pixel'] &:focus-visible,
+  html[data-mode='pixel'] &[aria-expanded='true'] {
+    background: ${colors.accent};
+    color: ${colors.onAccent};
+  }
+`
+
+const Toggle = styled(Button)`
+  display: none;
+
+  ${mobile} {
+    [data-world='true'] > & {
+      display: grid;
+    }
+  }
 `
 
 const Popover = styled.div`
@@ -51,6 +92,16 @@ const Popover = styled.div`
   border: 2px solid ${colors.accent};
   background: ${colors.surface};
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+
+  html[data-mode='pixel'] & {
+    ${gameFrame}
+  }
+
+  ${mobile} {
+    [data-world='true'] > & {
+      right: 56px;
+    }
+  }
 `
 
 const Title = styled.p`
@@ -119,6 +170,8 @@ export function Toolbar({ mode, creature, sceneId, onSwitchScene, onSwitchMode, 
   const { text, language, toggleLanguage } = useLanguage()
   const { accent, setAccent, time, toggleTime } = useTheme()
   const [open, setOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const inWorld = mode === 'pixel' && !!creature
   const barRef = useRef<HTMLDivElement>(null)
   const [draft, setDraft] = useState<string | null>(null)
   const pending = useRef<string | null>(null)
@@ -142,19 +195,24 @@ export function Toolbar({ mode, creature, sceneId, onSwitchScene, onSwitchMode, 
   }
 
   useEffect(() => {
-    if (!open) {
+    if (!open && !menuOpen) {
       return
+    }
+
+    function close() {
+      setOpen(false)
+      setMenuOpen(false)
     }
 
     function handlePointerDown(event: PointerEvent) {
       if (!barRef.current?.contains(event.target as Node)) {
-        setOpen(false)
+        close()
       }
     }
 
     function handleKey(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setOpen(false)
+        close()
       }
     }
 
@@ -164,46 +222,51 @@ export function Toolbar({ mode, creature, sceneId, onSwitchScene, onSwitchMode, 
       document.removeEventListener('pointerdown', handlePointerDown)
       window.removeEventListener('keydown', handleKey)
     }
-  }, [open])
+  }, [open, menuOpen])
 
   return (
-    <Bar ref={barRef}>
-      {mode === 'pixel' && creature && (
-        <Button type="button" onClick={onChangeCreature} aria-label={text.game.change} title={text.game.change}>
-          <PixelCreature name={creature} pixel={2} />
+    <Bar ref={barRef} data-world={inWorld} data-open={menuOpen}>
+      <Toggle type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={text.ui.menu} title={text.ui.menu}>
+        {menuOpen ? <X size={20} /> : <Menu size={20} />}
+      </Toggle>
+      <Group>
+        {mode === 'pixel' && creature && (
+          <Button type="button" onClick={onChangeCreature} aria-label={text.game.change} title={text.game.change}>
+            <PixelCreature name={creature} pixel={2} />
+          </Button>
+        )}
+        {mode === 'pixel' && creature && (
+          <Button
+            type="button"
+            onClick={onSwitchScene}
+            aria-label={sceneId === 'village' ? text.ui.toCity : text.ui.toVillage}
+            title={sceneId === 'village' ? text.ui.toCity : text.ui.toVillage}
+          >
+            {sceneId === 'village' ? <Building2 size={20} /> : <Trees size={20} />}
+          </Button>
+        )}
+        {mode && (
+          <Button
+            type="button"
+            onClick={onSwitchMode}
+            aria-label={mode === 'pixel' ? text.ui.easyMode : text.ui.pixelMode}
+            title={mode === 'pixel' ? text.ui.easyMode : text.ui.pixelMode}
+          >
+            {mode === 'pixel' ? <BookOpen size={20} /> : <Gamepad2 size={20} />}
+          </Button>
+        )}
+        {mode && (
+          <Button type="button" onClick={toggleTime} aria-label={time === 'night' ? text.easy.day : text.easy.night} title={time === 'night' ? text.easy.day : text.easy.night}>
+            {time === 'night' ? <Sun size={20} /> : <Moon size={20} />}
+          </Button>
+        )}
+        <Button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={text.ui.color} title={text.ui.color}>
+          <Palette size={20} />
         </Button>
-      )}
-      {mode === 'pixel' && creature && (
-        <Button
-          type="button"
-          onClick={onSwitchScene}
-          aria-label={sceneId === 'village' ? text.ui.toCity : text.ui.toVillage}
-          title={sceneId === 'village' ? text.ui.toCity : text.ui.toVillage}
-        >
-          {sceneId === 'village' ? <Building2 size={20} /> : <Trees size={20} />}
+        <Button type="button" onClick={toggleLanguage} aria-label={text.nav.language} title={text.nav.language}>
+          {language === 'pt' ? 'EN' : 'PT'}
         </Button>
-      )}
-      {mode && (
-        <Button
-          type="button"
-          onClick={onSwitchMode}
-          aria-label={mode === 'pixel' ? text.ui.easyMode : text.ui.pixelMode}
-          title={mode === 'pixel' ? text.ui.easyMode : text.ui.pixelMode}
-        >
-          {mode === 'pixel' ? <BookOpen size={20} /> : <Gamepad2 size={20} />}
-        </Button>
-      )}
-      {mode && (
-        <Button type="button" onClick={toggleTime} aria-label={time === 'night' ? text.easy.day : text.easy.night} title={time === 'night' ? text.easy.day : text.easy.night}>
-          {time === 'night' ? <Sun size={20} /> : <Moon size={20} />}
-        </Button>
-      )}
-      <Button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={text.ui.color} title={text.ui.color}>
-        <Palette size={20} />
-      </Button>
-      <Button type="button" onClick={toggleLanguage} aria-label={text.nav.language} title={text.nav.language}>
-        {language === 'pt' ? 'EN' : 'PT'}
-      </Button>
+      </Group>
       {open && (
         <Popover>
           <Title>{text.ui.color}</Title>

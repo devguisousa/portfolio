@@ -1,6 +1,7 @@
+import type { CSSProperties } from 'react'
 import styled from '@emotion/styled'
 import { keyframes } from '@emotion/react'
-import { cloud, moon, skyColors, sun } from '../data/sprites'
+import { bird, cloud, moon, skyColors, spriteColors, sun } from '../data/sprites'
 import { PixelArt } from './PixelArt'
 
 const night = "html[data-time='night'] &"
@@ -177,6 +178,75 @@ export function Fireflies({ width, height }: FirefliesProps) {
         />
       ))}
     </FireflyLayer>
+  )
+}
+
+const fly = keyframes`
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  50% {
+    translate: calc(var(--distance) / 2) -30px;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--distance) 0;
+  }
+`
+
+const flap = keyframes`
+  50% {
+    scale: 1 -1;
+  }
+`
+
+const BirdLayer = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 2900;
+  pointer-events: none;
+  transition: opacity 1s;
+
+  ${night} {
+    opacity: 0;
+  }
+
+  & > span {
+    position: absolute;
+    animation: ${fly} linear infinite;
+  }
+
+  svg {
+    display: block;
+    animation: ${flap} 0.4s steps(1) infinite;
+  }
+`
+
+const flock = [
+  { top: 120, duration: 18, delay: 0 },
+  { top: 140, duration: 18, delay: -0.4 },
+  { top: 104, duration: 18, delay: -0.7 },
+  { top: 480, duration: 24, delay: -9 },
+  { top: 500, duration: 24, delay: -9.5 },
+]
+
+export function Birds({ width }: { width: number }) {
+  return (
+    <BirdLayer aria-hidden="true">
+      {flock.map((item, index) => (
+        <span
+          key={index}
+          style={{ left: 40, top: item.top, animationDuration: `${item.duration}s`, animationDelay: `${item.delay}s`, '--distance': `${width - 80}px` } as CSSProperties}
+        >
+          <PixelArt rows={bird} colors={spriteColors} pixel={3} />
+        </span>
+      ))}
+    </BirdLayer>
   )
 }
 

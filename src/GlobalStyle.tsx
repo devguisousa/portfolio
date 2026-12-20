@@ -31,11 +31,15 @@ const styles = css`
     --control-border: var(--text);
     --window: #ffd966;
     --headlight: #fff3b0;
+    --facade: #1b2236;
+    --glass: #2de2e6;
   }
 
   :root[data-time='day'] {
     --window: #9ec8ec;
     --headlight: #d9dde4;
+    --facade: #e4e8f0;
+    --glass: #6fbfee;
   }
 
   :root[data-world][data-time='day'] {

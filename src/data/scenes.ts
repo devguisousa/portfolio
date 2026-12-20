@@ -7,15 +7,13 @@ export type SceneId = 'village' | 'city'
 
 export type Rect = { x: number; y: number; width: number; height: number }
 
-export type SceneNpc = { name: CreatureName; x: number; y: number; range: number; speed: number }
+export type SceneNpc = { name: CreatureName; x: number; y: number; range: number; speed: number; vertical?: boolean }
 
-export type Car = {
-  kind: 'hover' | 'drone' | 'train'
-  y: number
-  from: number
-  to: number
+export type Vehicle = {
+  kind: 'car' | 'drone'
+  path: string
   duration: number
-  delay: number
+  start: number
   color: 'accent' | 'white' | 'grey'
 }
 
@@ -26,19 +24,18 @@ export type Scene = {
   places: Place[]
   roads: Rect[]
   crosswalks: Rect[]
-  rails: Rect[]
   pond: Rect | null
   plaza: Rect | null
   scenery: { type: NatureType; x: number; y: number }[]
   npcs: SceneNpc[]
-  cars: Car[]
+  vehicles: Vehicle[]
   roadStyle: 'dirt' | 'asphalt'
   ground: 'grass' | 'concrete'
 }
 
 type Scenery = Scene['scenery']
 
-const worldSize = { width: 2400, height: 1500, margin: 240 }
+const worldSize = { width: 1400, height: 900, margin: 160 }
 
 function scatter(type: NatureType, count: number, area: Rect, seed: number): Scenery {
   let value = seed
@@ -53,233 +50,210 @@ function scatter(type: NatureType, count: number, area: Rect, seed: number): Sce
   }))
 }
 
-function roadLinks(places: Place[], splitY: number, topRoad: number, bottomRoad: number) {
+function roadLinks(places: Place[], topRoad: number, bottomRoad: number) {
   return places.map((place) => {
-    const roadTop = place.y < splitY ? topRoad : bottomRoad
+    const roadTop = place.y < 500 ? topRoad : bottomRoad
     return { x: place.x - 20, y: place.y, width: 40, height: roadTop - place.y }
   })
 }
 
-const villagePlaces: Place[] = [
-  { id: 'about', x: 450, y: 450, icon: House, building: 'house', hue: 0 },
-  { id: 'stack', x: 1200, y: 435, icon: Wrench, building: 'workshop', hue: 300 },
-  { id: 'contact', x: 1950, y: 450, icon: Mail, building: 'post', hue: 40 },
-  { id: 'fluxo', x: 390, y: 1155, icon: Wallet, building: 'shop', hue: 0 },
-  { id: 'estoque', x: 930, y: 1185, icon: Package, building: 'shop', hue: 70 },
-  { id: 'academia', x: 1470, y: 1185, icon: Dumbbell, building: 'shop', hue: 150 },
-  { id: 'filaZero', x: 2010, y: 1155, icon: Ticket, building: 'shop', hue: 230 },
-]
+function placeRow(top: number, bottom: number, buildings: Place['building'][]): Place[] {
+  return [
+    { id: 'about', x: 240, y: top, icon: House, building: buildings[0], hue: 0 },
+    { id: 'stack', x: 700, y: top, icon: Wrench, building: buildings[1], hue: 300 },
+    { id: 'contact', x: 1160, y: top, icon: Mail, building: buildings[2], hue: 40 },
+    { id: 'fluxo', x: 210, y: bottom, icon: Wallet, building: buildings[3], hue: 0 },
+    { id: 'estoque', x: 530, y: bottom, icon: Package, building: buildings[3], hue: 70 },
+    { id: 'academia', x: 870, y: bottom, icon: Dumbbell, building: buildings[3], hue: 150 },
+    { id: 'filaZero', x: 1190, y: bottom, icon: Ticket, building: buildings[3], hue: 230 },
+  ]
+}
+
+function loop(left: number, top: number, right: number, bottom: number, clockwise: boolean) {
+  return clockwise ? `M ${left} ${top} H ${right} V ${bottom} H ${left} Z` : `M ${left} ${top} V ${bottom} H ${right} V ${top} Z`
+}
+
+function orbit(x: number, y: number, radiusX: number, radiusY: number) {
+  return `M ${x - radiusX} ${y} A ${radiusX} ${radiusY} 0 1 0 ${x + radiusX} ${y} A ${radiusX} ${radiusY} 0 1 0 ${x - radiusX} ${y} Z`
+}
+
+const villagePlaces = placeRow(250, 760, ['house', 'workshop', 'post', 'shop'])
 
 const village: Scene = {
   id: 'village',
   world: worldSize,
-  start: { x: 1200, y: 900 },
+  start: { x: 700, y: 470 },
   places: villagePlaces,
   roads: [
-    { x: 150, y: 624, width: 2100, height: 48 },
-    { x: 150, y: 1344, width: 2100, height: 48 },
-    { x: 150, y: 624, width: 48, height: 768 },
-    { x: 2202, y: 624, width: 48, height: 768 },
-    { x: 1176, y: 624, width: 48, height: 768 },
-    ...roadLinks(villagePlaces, 900, 624, 1344),
+    { x: 80, y: 340, width: 1240, height: 40 },
+    { x: 80, y: 850, width: 1240, height: 40 },
+    { x: 80, y: 340, width: 40, height: 550 },
+    { x: 1280, y: 340, width: 40, height: 550 },
+    { x: 680, y: 340, width: 40, height: 550 },
+    ...roadLinks(villagePlaces, 340, 850),
   ],
   crosswalks: [],
-  rails: [],
-  pond: { x: 1560, y: 780, width: 380, height: 210 },
+  pond: { x: 900, y: 420, width: 300, height: 150 },
   plaza: null,
   scenery: [
-    ...scatter('tree', 26, { x: 60, y: 110, width: 2280, height: 120 }, 11),
-    ...scatter('tree', 22, { x: 60, y: 1420, width: 2280, height: 60 }, 23),
-    ...scatter('tree', 8, { x: 50, y: 690, width: 70, height: 650 }, 37),
-    ...scatter('tree', 8, { x: 2260, y: 690, width: 80, height: 650 }, 41),
-    { type: 'tree', x: 250, y: 780 },
-    { type: 'tree', x: 480, y: 760 },
-    { type: 'tree', x: 620, y: 740 },
-    { type: 'tree', x: 960, y: 730 },
-    { type: 'tree', x: 260, y: 1010 },
-    { type: 'tree', x: 1090, y: 880 },
-    { type: 'tree', x: 1650, y: 1090 },
-    { type: 'tree', x: 1800, y: 1080 },
-    { type: 'bush', x: 1680, y: 1030 },
-    { type: 'bush', x: 760, y: 1010 },
-    { type: 'bush', x: 280, y: 920 },
-    { type: 'tree', x: 1030, y: 790 },
-    { type: 'tree', x: 1060, y: 1020 },
-    { type: 'tree', x: 1330, y: 770 },
-    { type: 'tree', x: 1340, y: 1030 },
-    { type: 'tree', x: 2140, y: 770 },
-    { type: 'cottage', x: 250, y: 330 },
-    { type: 'cottage', x: 800, y: 360 },
-    { type: 'cottage', x: 1580, y: 350 },
-    { type: 'cottage', x: 2250, y: 340 },
-    { type: 'windmill', x: 330, y: 850 },
-    { type: 'barn', x: 2050, y: 890 },
-    { type: 'haystack', x: 1980, y: 960 },
-    { type: 'haystack', x: 2130, y: 940 },
-    { type: 'haystack', x: 2150, y: 1000 },
-    { type: 'fence', x: 1990, y: 1030 },
-    { type: 'fence', x: 2060, y: 1030 },
-    { type: 'fence', x: 2130, y: 1040 },
-    { type: 'well', x: 590, y: 1050 },
-    { type: 'tent', x: 670, y: 890 },
-    { type: 'tent', x: 870, y: 890 },
-    { type: 'campfire', x: 770, y: 920 },
-    { type: 'haystack', x: 560, y: 930 },
-    { type: 'signpost', x: 1130, y: 612 },
-    { type: 'signpost', x: 1250, y: 1334 },
-    { type: 'signpost', x: 1130, y: 1000 },
-    ...[200, 420, 700, 920, 1400, 1640, 1860, 2100].map((x) => ({ type: 'bush' as const, x, y: 606 })),
-    ...[600, 1000, 1600, 1800].map((x) => ({ type: 'bush' as const, x, y: 1336 })),
+    ...scatter('tree', 16, { x: 30, y: 50, width: 1340, height: 80 }, 11),
+    { type: 'tree', x: 60, y: 300 },
+    { type: 'tree', x: 1350, y: 470 },
+    { type: 'tree', x: 1350, y: 700 },
+    { type: 'tree', x: 1245, y: 480 },
+    { type: 'tree', x: 780, y: 440 },
+    { type: 'tree', x: 600, y: 610 },
+    { type: 'tree', x: 1240, y: 640 },
+    { type: 'tree', x: 45, y: 560 },
+    { type: 'tree', x: 45, y: 760 },
+    { type: 'cottage', x: 470, y: 300 },
+    { type: 'cottage', x: 930, y: 300 },
+    { type: 'cottage', x: 1330, y: 300 },
+    { type: 'windmill', x: 230, y: 560 },
+    { type: 'tent', x: 400, y: 500 },
+    { type: 'tent', x: 570, y: 500 },
+    { type: 'campfire', x: 485, y: 530 },
+    { type: 'bench', x: 485, y: 590 },
+    { type: 'well', x: 380, y: 640 },
+    { type: 'haystack', x: 300, y: 645 },
+    { type: 'barn', x: 800, y: 530 },
+    { type: 'haystack', x: 760, y: 610 },
+    { type: 'haystack', x: 815, y: 625 },
+    { type: 'fence', x: 1000, y: 625 },
+    { type: 'fence', x: 1064, y: 625 },
+    { type: 'fence', x: 1128, y: 625 },
+    { type: 'signpost', x: 660, y: 420 },
+    { type: 'signpost', x: 740, y: 840 },
+    { type: 'mailbox', x: 1225, y: 330 },
+    { type: 'crate', x: 290, y: 770 },
+    { type: 'barrel', x: 320, y: 770 },
+    { type: 'barrel', x: 615, y: 780 },
+    { type: 'crate', x: 955, y: 780 },
+    { type: 'crate', x: 1275, y: 770 },
+    ...[360, 560, 840, 1040].map((x) => ({ type: 'lantern' as const, x, y: 336 })),
+    ...[370, 700, 1030].map((x) => ({ type: 'lantern' as const, x, y: 846 })),
     ...villagePlaces.flatMap((place) => [
-      { type: 'flower' as const, x: place.x - 90, y: place.y + 10 },
-      { type: 'flower' as const, x: place.x - 70, y: place.y + 22 },
-      { type: 'flower' as const, x: place.x + 80, y: place.y + 14 },
+      { type: 'flower' as const, x: place.x - 80, y: place.y + 12 },
+      { type: 'flower' as const, x: place.x - 64, y: place.y + 24 },
+      { type: 'flower' as const, x: place.x + 74, y: place.y + 16 },
     ]),
-    { type: 'flower', x: 1520, y: 890 },
-    { type: 'flower', x: 1960, y: 900 },
-    { type: 'flower', x: 1740, y: 1030 },
-    { type: 'rock', x: 1540, y: 1000 },
-    { type: 'rock', x: 1960, y: 790 },
-    { type: 'rock', x: 1700, y: 770 },
-    ...scatter('grass', 16, { x: 230, y: 700, width: 900, height: 360 }, 5),
-    ...scatter('grass', 7, { x: 1240, y: 700, width: 300, height: 360 }, 7),
-    ...scatter('grass', 6, { x: 1960, y: 700, width: 220, height: 360 }, 9),
-    ...scatter('flower', 12, { x: 230, y: 700, width: 900, height: 360 }, 13),
-    ...scatter('rock', 5, { x: 230, y: 700, width: 900, height: 360 }, 17),
-    ...scatter('grass', 8, { x: 230, y: 1380, width: 2000, height: 40 }, 19),
+    { type: 'rock', x: 890, y: 600 },
+    { type: 'rock', x: 1220, y: 420 },
+    { type: 'bush', x: 160, y: 420 },
+    { type: 'bush', x: 600, y: 420 },
+    { type: 'bush', x: 1100, y: 400 },
+    ...scatter('grass', 14, { x: 140, y: 400, width: 520, height: 220 }, 5),
+    ...scatter('grass', 8, { x: 740, y: 400, width: 520, height: 220 }, 7),
+    ...scatter('flower', 8, { x: 140, y: 400, width: 520, height: 220 }, 13),
   ],
   npcs: [
-    { name: 'fantasma', x: 760, y: 780, range: 90, speed: 0.6 },
-    { name: 'morcego', x: 1750, y: 740, range: 70, speed: 0.9 },
-    { name: 'slime', x: 420, y: 740, range: 70, speed: 0.5 },
-    { name: 'cogumelo', x: 1300, y: 1290, range: 30, speed: 0.4 },
-    { name: 'olho', x: 1100, y: 1450, range: 100, speed: 0.5 },
-    { name: 'besouro', x: 700, y: 420, range: 40, speed: 0.7 },
-    { name: 'gato', x: 960, y: 1010, range: 60, speed: 0.5 },
-    { name: 'robo', x: 1560, y: 1290, range: 50, speed: 0.45 },
-    { name: 'aranha', x: 2100, y: 1260, range: 40, speed: 0.6 },
-    { name: 'lagarta', x: 330, y: 1000, range: 70, speed: 0.4 },
+    { name: 'fantasma', x: 480, y: 620, range: 70, speed: 0.6 },
+    { name: 'morcego', x: 1050, y: 400, range: 90, speed: 0.9 },
+    { name: 'slime', x: 330, y: 450, range: 50, speed: 0.5 },
+    { name: 'cogumelo', x: 1250, y: 560, range: 20, speed: 0.4 },
+    { name: 'olho', x: 450, y: 878, range: 120, speed: 0.5 },
+    { name: 'besouro', x: 560, y: 170, range: 60, speed: 0.7 },
+    { name: 'gato', x: 1000, y: 368, range: 70, speed: 0.5 },
+    { name: 'robo', x: 300, y: 368, range: 80, speed: 0.45 },
+    { name: 'aranha', x: 1050, y: 878, range: 70, speed: 0.6 },
+    { name: 'lagarta', x: 1300, y: 620, range: 150, speed: 0.4, vertical: true },
   ],
-  cars: [],
+  vehicles: [],
   roadStyle: 'dirt',
   ground: 'grass',
 }
 
-const cityPlaces: Place[] = [
-  { id: 'about', x: 360, y: 440, icon: House, building: 'apartment', hue: 0 },
-  { id: 'stack', x: 1200, y: 440, icon: Wrench, building: 'tech', hue: 300 },
-  { id: 'contact', x: 2040, y: 440, icon: Mail, building: 'postOffice', hue: 40 },
-  { id: 'fluxo', x: 300, y: 1290, icon: Wallet, building: 'storefront', hue: 0 },
-  { id: 'estoque', x: 900, y: 1290, icon: Package, building: 'storefront', hue: 70 },
-  { id: 'academia', x: 1500, y: 1290, icon: Dumbbell, building: 'storefront', hue: 150 },
-  { id: 'filaZero', x: 2100, y: 1290, icon: Ticket, building: 'storefront', hue: 230 },
-]
+const cityPlaces = placeRow(230, 740, ['apartment', 'tech', 'postOffice', 'storefront'])
 
-const avenueXs = [60, 740, 1596, 2276]
-const lampXs = [250, 480, 1000, 1400, 1850, 2100]
-const skylineTypes = ['skyscraper', 'spire', 'office', 'dome', 'skyscraper', 'office'] as const
-const blockTypes = ['office', 'skyscraper', 'dome', 'spire', 'skyscraper', 'office', 'dome', 'skyscraper', 'office'] as const
-
-const skyline: Scenery = [170, 250, 330].flatMap((y, row) =>
-  Array.from({ length: 17 }, (_, index) => ({
-    type: skylineTypes[(index + row * 2) % skylineTypes.length],
-    x: 90 + row * 45 + index * 135,
-    y,
-  })),
-)
-
-const blocks: Scenery = [210, 410, 610, 1750, 1950, 2150].flatMap((x, column) =>
-  [820, 980, 1140].map((y, row) => ({ type: blockTypes[(column * 3 + row) % blockTypes.length], x, y })),
-)
+const outerLane = loop(75, 327, 1325, 863, true)
+const innerLane = loop(101, 353, 1299, 837, false)
 
 const city: Scene = {
   id: 'city',
   world: worldSize,
-  start: { x: 1200, y: 900 },
+  start: { x: 700, y: 450 },
   places: cityPlaces,
   roads: [
-    { x: 60, y: 530, width: 2280, height: 64 },
-    { x: 60, y: 1380, width: 2280, height: 64 },
-    ...avenueXs.map((x) => ({ x, y: 530, width: 64, height: 914 })),
-    ...roadLinks(cityPlaces, 750, 530, 1380),
+    { x: 60, y: 312, width: 1280, height: 56 },
+    { x: 60, y: 822, width: 1280, height: 56 },
+    { x: 60, y: 312, width: 56, height: 566 },
+    { x: 1284, y: 312, width: 56, height: 566 },
+    ...roadLinks(cityPlaces, 312, 822),
   ],
-  crosswalks: avenueXs.flatMap((x) => [
-    { x, y: 594, width: 64, height: 24 },
-    { x, y: 1356, width: 64, height: 24 },
-  ]),
-  rails: [{ x: 0, y: 626, width: 2400, height: 16 }],
+  crosswalks: [
+    { x: 380, y: 312, width: 40, height: 56 },
+    { x: 980, y: 312, width: 40, height: 56 },
+    { x: 380, y: 822, width: 40, height: 56 },
+    { x: 1020, y: 822, width: 40, height: 56 },
+    { x: 60, y: 560, width: 56, height: 40 },
+    { x: 1284, y: 560, width: 56, height: 40 },
+  ],
   pond: null,
-  plaza: { x: 804, y: 660, width: 792, height: 640 },
+  plaza: { x: 470, y: 400, width: 460, height: 210 },
   scenery: [
-    ...skyline,
-    ...blocks,
-    ...lampXs.flatMap((x) => [
-      { type: 'lamp' as const, x, y: 528 },
-      { type: 'lamp' as const, x, y: 1478 },
-    ]),
-    ...[730, 814, 1586, 1670].flatMap((x) => [720, 960, 1200].map((y) => ({ type: 'lamp' as const, x, y }))),
-    ...Array.from({ length: 10 }, (_, index) => ({ type: 'pylon' as const, x: 120 + index * 240, y: 662 })),
-    { type: 'fountain', x: 1200, y: 1000 },
-    { type: 'bench', x: 1080, y: 1100 },
-    { type: 'bench', x: 1320, y: 1100 },
-    { type: 'bench', x: 1080, y: 880 },
-    { type: 'bench', x: 1320, y: 880 },
-    { type: 'lamp', x: 1000, y: 960 },
-    { type: 'lamp', x: 1400, y: 960 },
-    { type: 'crystal', x: 880, y: 780 },
-    { type: 'crystal', x: 1520, y: 780 },
-    { type: 'crystal', x: 880, y: 1250 },
-    { type: 'crystal', x: 1520, y: 1250 },
-    { type: 'crystal', x: 1000, y: 740 },
-    { type: 'crystal', x: 1400, y: 740 },
-    { type: 'crystal', x: 960, y: 1180 },
-    { type: 'crystal', x: 1440, y: 1180 },
-    { type: 'billboard', x: 930, y: 1290 },
-    { type: 'billboard', x: 1470, y: 1290 },
-    { type: 'billboard', x: 800, y: 515 },
-    { type: 'billboard', x: 1620, y: 515 },
-    { type: 'crystal', x: 310, y: 900 },
-    { type: 'crystal', x: 510, y: 900 },
-    { type: 'crystal', x: 310, y: 1060 },
-    { type: 'crystal', x: 510, y: 1060 },
-    { type: 'crystal', x: 1850, y: 900 },
-    { type: 'crystal', x: 2050, y: 900 },
-    { type: 'crystal', x: 1850, y: 1060 },
-    { type: 'crystal', x: 2050, y: 1060 },
-    { type: 'crystal', x: 160, y: 700 },
-    { type: 'crystal', x: 2240, y: 700 },
-    { type: 'crystal', x: 160, y: 1300 },
-    { type: 'crystal', x: 2240, y: 1300 },
+    ...[60, 180, 300, 420, 540, 660, 780, 900, 1020, 1140, 1260, 1360].map((x, index) => ({
+      type: (['office', 'spire', 'dome', 'skyscraper'] as const)[index % 4],
+      x,
+      y: 140,
+    })),
+    ...[120, 470, 930, 1290].map((x, index) => ({ type: (['dome', 'office', 'office', 'dome'] as const)[index], x, y: 200 })),
+    ...[400, 560, 840, 1000].map((x) => ({ type: 'lamp' as const, x, y: 306 })),
+    ...[370, 700, 1030].map((x) => ({ type: 'lamp' as const, x, y: 816 })),
+    { type: 'billboard', x: 470, y: 296 },
+    { type: 'billboard', x: 930, y: 296 },
+    { type: 'fountain', x: 700, y: 535 },
+    { type: 'bench', x: 580, y: 470 },
+    { type: 'bench', x: 820, y: 470 },
+    { type: 'bench', x: 580, y: 590 },
+    { type: 'bench', x: 820, y: 590 },
+    { type: 'crystal', x: 510, y: 450 },
+    { type: 'crystal', x: 890, y: 450 },
+    { type: 'crystal', x: 510, y: 600 },
+    { type: 'crystal', x: 890, y: 600 },
+    { type: 'office', x: 250, y: 500 },
+    { type: 'spire', x: 400, y: 560 },
+    { type: 'dome', x: 1010, y: 510 },
+    { type: 'office', x: 1160, y: 560 },
+    { type: 'crystal', x: 160, y: 600 },
+    { type: 'crystal', x: 1240, y: 460 },
+    { type: 'hydrant', x: 140, y: 300 },
+    { type: 'hydrant', x: 1260, y: 300 },
+    { type: 'hydrant', x: 700, y: 620 },
+    ...[290, 610, 950, 1270].map((x) => ({ type: 'bin' as const, x, y: 812 })),
+    { type: 'bin', x: 640, y: 470 },
+    { type: 'bin', x: 760, y: 590 },
   ],
   npcs: [
-    { name: 'fantasma', x: 560, y: 515, range: 90, speed: 0.6 },
-    { name: 'morcego', x: 1075, y: 515, range: 70, speed: 0.9 },
-    { name: 'slime', x: 1750, y: 515, range: 70, speed: 0.5 },
-    { name: 'cogumelo', x: 1160, y: 1365, range: 30, speed: 0.4 },
-    { name: 'olho', x: 700, y: 1365, range: 100, speed: 0.5 },
-    { name: 'besouro', x: 2000, y: 1365, range: 40, speed: 0.7 },
-    { name: 'gato', x: 400, y: 1365, range: 60, speed: 0.5 },
-    { name: 'robo', x: 1500, y: 515, range: 50, speed: 0.45 },
-    { name: 'aranha', x: 1550, y: 1365, range: 40, speed: 0.6 },
-    { name: 'lagarta', x: 1000, y: 1150, range: 50, speed: 0.4 },
+    { name: 'fantasma', x: 420, y: 292, range: 70, speed: 0.6 },
+    { name: 'morcego', x: 950, y: 190, range: 100, speed: 0.9 },
+    { name: 'slime', x: 1000, y: 292, range: 60, speed: 0.5 },
+    { name: 'cogumelo', x: 330, y: 806, range: 30, speed: 0.4 },
+    { name: 'olho', x: 370, y: 690, range: 50, speed: 0.5 },
+    { name: 'besouro', x: 1060, y: 806, range: 50, speed: 0.7 },
+    { name: 'gato', x: 450, y: 625, range: 40, speed: 0.5 },
+    { name: 'robo', x: 700, y: 392, range: 120, speed: 0.45 },
+    { name: 'aranha', x: 1110, y: 625, range: 40, speed: 0.6 },
+    { name: 'lagarta', x: 140, y: 560, range: 140, speed: 0.4, vertical: true },
   ],
-  cars: [
-    { kind: 'hover', y: 546, from: -300, to: 2700, duration: 22, delay: 0, color: 'accent' },
-    { kind: 'hover', y: 546, from: -300, to: 2700, duration: 22, delay: -11, color: 'white' },
-    { kind: 'hover', y: 578, from: 2700, to: -300, duration: 28, delay: -6, color: 'grey' },
-    { kind: 'hover', y: 578, from: 2700, to: -300, duration: 28, delay: -20, color: 'accent' },
-    { kind: 'hover', y: 1396, from: 2700, to: -300, duration: 24, delay: -3, color: 'white' },
-    { kind: 'hover', y: 1396, from: 2700, to: -300, duration: 24, delay: -15, color: 'grey' },
-    { kind: 'hover', y: 1428, from: -300, to: 2700, duration: 30, delay: -9, color: 'accent' },
-    { kind: 'hover', y: 1428, from: -300, to: 2700, duration: 30, delay: -24, color: 'white' },
-    { kind: 'train', y: 634, from: -400, to: 2800, duration: 18, delay: 0, color: 'accent' },
-    { kind: 'train', y: 634, from: -400, to: 2800, duration: 18, delay: -9, color: 'accent' },
-    { kind: 'drone', y: 120, from: -200, to: 2600, duration: 34, delay: 0, color: 'white' },
-    { kind: 'drone', y: 230, from: 2600, to: -200, duration: 40, delay: -12, color: 'white' },
-    { kind: 'drone', y: 360, from: -200, to: 2600, duration: 46, delay: -25, color: 'white' },
-    { kind: 'drone', y: 700, from: 2600, to: -200, duration: 52, delay: -8, color: 'white' },
-    { kind: 'drone', y: 1100, from: -200, to: 2600, duration: 44, delay: -30, color: 'white' },
-    { kind: 'drone', y: 1460, from: 2600, to: -200, duration: 38, delay: -16, color: 'white' },
+  vehicles: [
+    ...[0, 0.27, 0.5, 0.78].map((start, index) => ({
+      kind: 'car' as const,
+      path: outerLane,
+      duration: 42,
+      start,
+      color: (['accent', 'white', 'grey', 'white'] as const)[index],
+    })),
+    ...[0.1, 0.38, 0.62, 0.88].map((start, index) => ({
+      kind: 'car' as const,
+      path: innerLane,
+      duration: 38,
+      start,
+      color: (['grey', 'accent', 'white', 'accent'] as const)[index],
+    })),
+    { kind: 'drone', path: orbit(700, 500, 330, 140), duration: 30, start: 0, color: 'white' },
+    { kind: 'drone', path: orbit(350, 170, 220, 60), duration: 22, start: 0.4, color: 'white' },
+    { kind: 'drone', path: orbit(1050, 170, 220, 60), duration: 26, start: 0.7, color: 'white' },
+    { kind: 'drone', path: orbit(700, 560, 560, 240), duration: 44, start: 0.5, color: 'white' },
   ],
   roadStyle: 'asphalt',
   ground: 'concrete',

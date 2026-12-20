@@ -7,9 +7,9 @@ import type { Place, PlaceId } from '../data/places'
 import type { Scene } from '../data/scenes'
 import { useLanguage } from '../languageContext'
 import { reduceMotion } from '../reduceMotion'
-import { colors, fonts, mobile } from '../theme'
+import { colors, fonts, gameFrame, mobile } from '../theme'
 import { Cars } from './Cars'
-import { Fireflies, Halo, Lighting, Sky } from './Atmosphere'
+import { Birds, Fireflies, Halo, Lighting, Sky } from './Atmosphere'
 import { Dialog } from './Dialog'
 import { Ground } from './Ground'
 import { PlaceBuilding } from './PlaceBuilding'
@@ -35,6 +35,13 @@ type Target = { x: number; y: number; placeId?: PlaceId }
 
 function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value))
+}
+
+function follow(target: number, view: number, size: number, margin: number) {
+  if (size + margin * 2 <= view) {
+    return Math.round((size - view) / 2)
+  }
+  return Math.round(clamp(target - view / 2, -margin, size + margin - view))
 }
 
 function keepInside(point: { x: number; y: number }, world: Scene['world']) {
@@ -199,40 +206,60 @@ const Body = styled.div`
   }
 `
 
+const blinkDot = keyframes`
+  50% {
+    opacity: 0.35;
+  }
+`
+
 const Hud = styled.header`
   position: fixed;
   left: 16px;
   top: 14px;
   z-index: 20;
+  max-width: calc(100% - 96px);
   pointer-events: none;
-
-  ${mobile} {
-    top: 70px;
-  }
 `
 
 const Title = styled.div`
   display: grid;
-  gap: 2px;
+  gap: 4px;
+  padding: 8px 14px 9px;
   font-family: ${fonts.title};
   text-transform: uppercase;
-  color: #f4f4f6;
-  text-shadow: 2px 2px 0 #111214;
+  color: ${colors.text};
+  ${gameFrame}
 
   strong {
-    font-size: 1.25rem;
+    font-size: 1.125rem;
     font-weight: 400;
+    line-height: 1.1;
   }
 
   small {
-    max-width: 280px;
-    color: #d7d9de;
-    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: ${colors.muted};
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  small::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    animation: ${blinkDot} 1.6s steps(2) infinite;
   }
 
   ${mobile} {
-    small {
-      max-width: 240px;
+    padding: 6px 10px 7px;
+
+    strong {
+      font-size: 0.9375rem;
     }
   }
 `
@@ -250,16 +277,23 @@ const Dock = styled.footer`
   pointer-events: none;
 `
 
+const pop = keyframes`
+  from {
+    scale: 0.8;
+  }
+`
+
 const Prompt = styled.button`
   pointer-events: auto;
   padding: 10px 18px;
-  border: 4px solid ${colors.accent};
+  border: 3px solid #0b0b0d;
   background: ${colors.accent};
   color: ${colors.onAccent};
   font-family: ${fonts.title};
   font-size: 1rem;
   text-transform: uppercase;
-  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, ${colors.onAccent} 35%, transparent), 4px 4px 0 rgba(0, 0, 0, 0.5);
+  animation: ${pop} 0.25s steps(3);
 
   kbd {
     margin-right: 10px;
@@ -277,11 +311,12 @@ const Prompt = styled.button`
 `
 
 const Hint = styled.p`
-  color: #f4f4f6;
+  padding: 4px 10px;
+  color: ${colors.text};
   font-family: ${fonts.title};
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
-  text-shadow: 2px 2px 0 #111214;
+  ${gameFrame}
 
   span:last-of-type {
     display: none;
@@ -300,20 +335,21 @@ const Hint = styled.p`
 
 const Menu = styled.nav`
   display: flex;
-  gap: 6px;
-  padding: 6px;
-  border: 2px solid ${colors.border};
-  background: ${colors.surface};
-  transition: background-color 0.8s, border-color 0.8s;
+  gap: 4px;
+  padding: 5px;
   pointer-events: auto;
   max-width: 100%;
+  ${gameFrame}
 
   button {
-    width: 44px;
-    height: 44px;
+    position: relative;
+    width: 46px;
+    height: 46px;
     display: grid;
     place-items: center;
     border: 2px solid transparent;
+    color: ${colors.text};
+    transition: translate 0.15s;
   }
 
   ${mobile} {
@@ -329,10 +365,16 @@ const Menu = styled.nav`
   }
 
   button:hover,
-  button:focus-visible,
-  button[data-near='true'] {
-    border-color: ${colors.accent};
+  button:focus-visible {
+    border-color: #0b0b0d;
     background: ${colors.surfaceLight};
+    translate: 0 -2px;
+  }
+
+  button[data-near='true'] {
+    border-color: #0b0b0d;
+    background: ${colors.accent};
+    color: ${colors.onAccent};
   }
 `
 
@@ -510,11 +552,13 @@ export function World({ creature, scene }: WorldProps) {
           return
         }
         const wave = (now / 1000) * npc.speed + index
-        const npcX = npc.x + Math.sin(wave) * npc.range
-        element.style.transform = `translate3d(${Math.round(npcX)}px, ${npc.y}px, 0)`
-        element.style.zIndex = String(npc.y)
-        element.dataset.left = String(Math.cos(wave) < 0)
-        if (Math.hypot(npcX - x, npc.y - y) < 90) {
+        const offset = Math.sin(wave) * npc.range
+        const npcX = npc.vertical ? npc.x : npc.x + offset
+        const npcY = npc.vertical ? npc.y + offset : npc.y
+        element.style.transform = `translate3d(${Math.round(npcX)}px, ${Math.round(npcY)}px, 0)`
+        element.style.zIndex = String(Math.round(npcY))
+        element.dataset.left = String(!npc.vertical && Math.cos(wave) < 0)
+        if (Math.hypot(npcX - x, npcY - y) < 90) {
           closest = index
         }
       })
@@ -534,8 +578,8 @@ export function World({ creature, scene }: WorldProps) {
       }
 
       const stage = stageRef.current!
-      const camX = Math.round(clamp(x - stage.clientWidth / 2, -world.margin, world.width + world.margin - stage.clientWidth))
-      const camY = Math.round(clamp(y - stage.clientHeight / 2, -world.margin, world.height + world.margin - stage.clientHeight))
+      const camX = follow(x, stage.clientWidth, world.width, world.margin)
+      const camY = follow(y, stage.clientHeight, world.height, world.margin)
       camera.current = { x: camX, y: camY }
 
       if (!reduceMotion) {
@@ -591,7 +635,7 @@ export function World({ creature, scene }: WorldProps) {
         </Stars>
         <Island ref={islandRef} data-ground={scene.ground} style={{ width: world.width, height: world.height }}>
           <Ground scene={scene} />
-          <Cars cars={scene.cars} />
+          <Cars vehicles={scene.vehicles} />
           {visibleNpcs.map((npc, index) => (
             <Npc
               key={npc.name}
@@ -609,6 +653,7 @@ export function World({ creature, scene }: WorldProps) {
             <PlaceBuilding key={place.id} place={place} near={nearId === place.id} label={getLabel(place.id, text)} onWalk={walkToPlace} />
           ))}
           {scene.id === 'village' && <Fireflies width={world.width} height={world.height} />}
+          {scene.id === 'village' && <Birds width={world.width} />}
           <Player ref={playerRef}>
             <Halo />
             <Body data-moving={moving} data-left={facingLeft}>

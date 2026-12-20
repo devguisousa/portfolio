@@ -21,6 +21,13 @@ export const pixelBox = `
   box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
 `
 
+export const gameFrame = `
+  border: 3px solid #0b0b0d;
+  background: ${colors.surface};
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, ${colors.accent} 45%, ${colors.surface}), 4px 4px 0 rgba(0, 0, 0, 0.5);
+  transition: background-color 0.8s, color 0.8s;
+`
+
 export const defaultAccent = '#8b5cf6'
 
 export const accentPresets = ['#8b5cf6', '#ffffff', '#3ba3ff', '#22d3ee', '#4ade80', '#facc15', '#ff6b35', '#ff3d9a']

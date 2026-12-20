@@ -3,7 +3,7 @@ import { keyframes } from '@emotion/react'
 import { getGuardian } from '../data/places'
 import type { Place } from '../data/places'
 import { buildings, marker, spriteColors } from '../data/sprites'
-import { fonts } from '../theme'
+import { colors, fonts, gameFrame } from '../theme'
 import { PixelArt } from './PixelArt'
 import { PixelCreature } from './PixelCreature'
 
@@ -61,15 +61,35 @@ const Marker = styled.span`
 const Label = styled.span`
   position: absolute;
   left: 50%;
-  top: calc(100% + 14px);
+  top: calc(100% + 8px);
   translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
   white-space: nowrap;
   font-family: ${fonts.title};
-  font-size: 1rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  color: #f4f4f6;
-  text-shadow: 2px 2px 0 #111214;
+  color: ${colors.text};
   pointer-events: none;
+  ${gameFrame}
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: ${colors.accent};
+  }
+
+  &[data-near='true'] {
+    background: ${colors.accent};
+    color: ${colors.onAccent};
+  }
+
+  &[data-near='true']::before {
+    background: ${colors.onAccent};
+  }
 `
 
 type PlaceBuildingProps = {
@@ -92,7 +112,7 @@ export function PlaceBuilding({ place, near, label, onWalk }: PlaceBuildingProps
       onClick={() => onWalk(place)}
       aria-label={label}
     >
-      <PixelArt rows={building.rows} colors={{ ...spriteColors, r: `oklch(from var(--accent) l c calc(h + ${place.hue}))` }} pixel={6} />
+      <PixelArt rows={building.rows} colors={{ ...spriteColors, r: `oklch(from var(--accent) l c calc(h + ${place.hue}))`, d: near ? 'var(--window)' : spriteColors.d }} pixel={6} />
       <Sign style={{ top: building.signTop, color: building.signColor }}>
         <place.icon size={16} strokeWidth={2.5} />
       </Sign>
@@ -106,7 +126,7 @@ export function PlaceBuilding({ place, near, label, onWalk }: PlaceBuildingProps
           <PixelArt rows={marker} colors={spriteColors} pixel={4} />
         </Marker>
       )}
-      <Label>{label}</Label>
+      <Label data-near={near}>{label}</Label>
     </Building>
   )
 }
