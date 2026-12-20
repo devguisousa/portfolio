@@ -3,7 +3,7 @@ import { keyframes } from '@emotion/react'
 import { getGuardian } from '../data/places'
 import type { Place } from '../data/places'
 import { buildings, marker, spriteColors } from '../data/sprites'
-import { colors, fonts } from '../theme'
+import { fonts } from '../theme'
 import { PixelArt } from './PixelArt'
 import { PixelCreature } from './PixelCreature'
 
@@ -67,8 +67,8 @@ const Label = styled.span`
   font-family: ${fonts.title};
   font-size: 1rem;
   text-transform: uppercase;
-  color: ${colors.text};
-  text-shadow: 2px 2px 0 ${colors.background};
+  color: #f4f4f6;
+  text-shadow: 2px 2px 0 #111214;
   pointer-events: none;
 `
 

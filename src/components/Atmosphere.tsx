@@ -3,8 +3,8 @@ import { keyframes } from '@emotion/react'
 import { cloud, moon, skyColors, sun } from '../data/sprites'
 import { PixelArt } from './PixelArt'
 
-const night = ":root[data-time='night'] &"
-const day = ":root[data-time='day'] &"
+const night = "html[data-time='night'] &"
+const day = "html[data-time='day'] &"
 
 const DaySky = styled.span`
   position: absolute;

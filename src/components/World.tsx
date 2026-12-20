@@ -61,7 +61,7 @@ const Stars = styled.div`
     transition: opacity 1s;
   }
 
-  :root[data-time='day'] & > div {
+  html[data-time='day'] & > div {
     opacity: 0;
   }
 
@@ -101,7 +101,17 @@ const Island = styled.div`
   background-image: radial-gradient(#2c6339 1.5px, transparent 2px), radial-gradient(#275a34 1.5px, transparent 2px);
   transition: background-color 0.8s;
 
-  :root[data-time='day'] & {
+  &[data-ground='concrete'] {
+    background-color: #3a3d45;
+    background-image: radial-gradient(#444851 1.5px, transparent 2px), radial-gradient(#40434b 1.5px, transparent 2px);
+  }
+
+  html[data-time='day'] &[data-ground='concrete'] {
+    background-color: #9ea4ae;
+    background-image: radial-gradient(#a9afb9 1.5px, transparent 2px), radial-gradient(#a3a9b3 1.5px, transparent 2px);
+  }
+
+  html[data-time='day'] & {
     background-color: #4a9a50;
     background-image: radial-gradient(#5db35f 1.5px, transparent 2px), radial-gradient(#53a858 1.5px, transparent 2px);
   }
@@ -205,7 +215,8 @@ const Title = styled.div`
   gap: 2px;
   font-family: ${fonts.title};
   text-transform: uppercase;
-  text-shadow: 2px 2px 0 ${colors.background};
+  color: #f4f4f6;
+  text-shadow: 2px 2px 0 #111214;
 
   strong {
     font-size: 1.25rem;
@@ -214,7 +225,7 @@ const Title = styled.div`
 
   small {
     max-width: 280px;
-    color: ${colors.muted};
+    color: #d7d9de;
     font-size: 0.75rem;
   }
 
@@ -265,11 +276,11 @@ const Prompt = styled.button`
 `
 
 const Hint = styled.p`
-  color: ${colors.muted};
+  color: #f4f4f6;
   font-family: ${fonts.title};
   font-size: 0.75rem;
   text-transform: uppercase;
-  text-shadow: 2px 2px 0 ${colors.background};
+  text-shadow: 2px 2px 0 #111214;
 
   span:last-of-type {
     display: none;
@@ -577,7 +588,7 @@ export function World({ creature, scene }: WorldProps) {
           <div />
           <div />
         </Stars>
-        <Island ref={islandRef} style={{ width: world.width, height: world.height }}>
+        <Island ref={islandRef} data-ground={scene.ground} style={{ width: world.width, height: world.height }}>
           <Ground scene={scene} />
           {visibleNpcs.map((npc, index) => (
             <Npc
