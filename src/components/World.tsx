@@ -2,15 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import styled from '@emotion/styled'
 import { keyframes } from '@emotion/react'
-import { getDoor, getGuardian, getLabel } from '../data/places'
+import { getDoor, getLabel } from '../data/places'
 import type { Place, PlaceId } from '../data/places'
 import type { Scene } from '../data/scenes'
 import { useLanguage } from '../languageContext'
 import { reduceMotion } from '../reduceMotion'
 import { colors, fonts, mobile } from '../theme'
-import { buildings, marker, nature, spriteColors } from '../data/sprites'
 import { Dialog } from './Dialog'
-import { PixelArt } from './PixelArt'
+import { Ground } from './Ground'
+import { PlaceBuilding } from './PlaceBuilding'
 import { PixelCreature } from './PixelCreature'
 import type { CreatureName } from './PixelCreature'
 import { Scramble } from './Scramble'
@@ -104,106 +104,6 @@ const Island = styled.div`
     pointer-events: none;
     animation: ${puff} 0.5s steps(4) forwards;
   }
-`
-
-const Road = styled.div`
-  position: absolute;
-  z-index: 0;
-  background-color: #8a6d4b;
-  background-image: radial-gradient(#9c7e59 1.5px, transparent 2px);
-  background-size: 12px 12px;
-  box-shadow: inset 0 0 0 3px #745a3d;
-`
-
-const shimmer = keyframes`
-  50% {
-    opacity: 0.15;
-  }
-`
-
-const Pond = styled.div`
-  position: absolute;
-  z-index: 1;
-  background: #2f7fd1;
-  clip-path: polygon(16px 0, calc(100% - 16px) 0, calc(100% - 16px) 8px, calc(100% - 8px) 8px, calc(100% - 8px) 16px, 100% 16px, 100% calc(100% - 16px), calc(100% - 8px) calc(100% - 16px), calc(100% - 8px) calc(100% - 8px), calc(100% - 16px) calc(100% - 8px), calc(100% - 16px) 100%, 16px 100%, 16px calc(100% - 8px), 8px calc(100% - 8px), 8px calc(100% - 16px), 0 calc(100% - 16px), 0 16px, 8px 16px, 8px 8px, 16px 8px);
-
-  span {
-    position: absolute;
-    height: 4px;
-    background: #9fd3ff;
-    animation: ${shimmer} 2s steps(2) infinite;
-  }
-`
-
-const Scenery = styled.div`
-  position: absolute;
-  translate: -50% -100%;
-  pointer-events: none;
-`
-
-const nearPulse = keyframes`
-  50% {
-    translate: 0 -6px;
-  }
-`
-
-const Building = styled.button`
-  position: absolute;
-  width: 120px;
-  height: 108px;
-  transition: filter 0.2s, translate 0.2s;
-  filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.5));
-
-  svg {
-    display: block;
-  }
-
-  &:hover,
-  &:focus-visible {
-    translate: 0 -3px;
-    filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.5)) brightness(1.15);
-  }
-
-  &[data-near='true'] {
-    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 80%, transparent)) brightness(1.15);
-  }
-`
-
-const Sign = styled.span`
-  position: absolute;
-  left: 50%;
-  translate: -50% 0;
-  display: grid;
-  place-items: center;
-`
-
-const Guardian = styled.span`
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% - 4px);
-  translate: -50% 0;
-`
-
-const Marker = styled.span`
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 34px);
-  translate: -50% 0;
-  animation: ${nearPulse} 0.6s steps(2) infinite;
-`
-
-const Label = styled.span`
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 14px);
-  translate: -50% 0;
-  white-space: nowrap;
-  font-family: ${fonts.title};
-  font-size: 1rem;
-  text-transform: uppercase;
-  color: ${colors.text};
-  text-shadow: 2px 2px 0 ${colors.background};
-  pointer-events: none;
 `
 
 const Npc = styled.div`
@@ -421,7 +321,7 @@ type WorldProps = {
 }
 
 export function World({ creature, scene }: WorldProps) {
-  const { world, start, places, roads, pond, scenery, npcs } = scene
+  const { world, start, places, npcs } = scene
   const { text } = useLanguage()
   const [openId, setOpenId] = useState<PlaceId | null>(null)
   const [nearId, setNearId] = useState<PlaceId | null>(null)
@@ -661,21 +561,7 @@ export function World({ creature, scene }: WorldProps) {
           <div />
         </Stars>
         <Island ref={islandRef} style={{ width: world.width, height: world.height }}>
-          {roads.map((road, index) => (
-            <Road key={index} style={{ left: road.x, top: road.y, width: road.width, height: road.height }} />
-          ))}
-          {pond && (
-            <Pond style={{ left: pond.x, top: pond.y, width: pond.width, height: pond.height }}>
-              <span style={{ left: 40, top: 34, width: 48 }} />
-              <span style={{ left: 120, top: 70, width: 64, animationDelay: '0.7s' }} />
-              <span style={{ left: 60, top: 100, width: 32, animationDelay: '1.3s' }} />
-            </Pond>
-          )}
-          {scenery.map((item, index) => (
-            <Scenery key={index} style={{ left: item.x, top: item.y, zIndex: item.y }}>
-              <PixelArt rows={nature[item.type]} colors={spriteColors} pixel={item.type === 'tree' ? 6 : 4} />
-            </Scenery>
-          ))}
+          <Ground scene={scene} />
           {visibleNpcs.map((npc, index) => (
             <Npc
               key={npc.name}
@@ -689,37 +575,9 @@ export function World({ creature, scene }: WorldProps) {
               {talking === index && <Bubble>{text.game.npcs[npc.phrase]}</Bubble>}
             </Npc>
           ))}
-          {places.map((place) => {
-            const guardian = getGuardian(place.id)
-            const building = buildings[place.building]
-            return (
-              <Building
-                key={place.id}
-                type="button"
-                data-near={nearId === place.id}
-                data-cursor
-                style={{ left: place.x - 60, top: place.y - 108, zIndex: place.y }}
-                onClick={() => walkToPlace(place)}
-                aria-label={getLabel(place.id, text)}
-              >
-                <PixelArt rows={building.rows} colors={{ ...spriteColors, r: `oklch(from var(--accent) l c calc(h + ${place.hue}))` }} pixel={6} />
-                <Sign style={{ top: building.signTop, color: building.signColor }}>
-                  <place.icon size={16} strokeWidth={2.5} />
-                </Sign>
-                {guardian && (
-                  <Guardian>
-                    <PixelCreature name={guardian} pixel={3} />
-                  </Guardian>
-                )}
-                {nearId === place.id && (
-                  <Marker>
-                    <PixelArt rows={marker} colors={spriteColors} pixel={4} />
-                  </Marker>
-                )}
-                <Label>{getLabel(place.id, text)}</Label>
-              </Building>
-            )
-          })}
+          {places.map((place) => (
+            <PlaceBuilding key={place.id} place={place} near={nearId === place.id} label={getLabel(place.id, text)} onWalk={walkToPlace} />
+          ))}
           <Player ref={playerRef}>
             <Body data-moving={moving} data-left={facingLeft}>
               <div>
